@@ -1,0 +1,395 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   BRAND DESIGN TOKENS (Tailwind v4 @theme)
+   Utilities like `bg-navy`, `text-brand-orange`, `border-line`,
+   `font-heading` are generated from these tokens.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* Colours */
+  --color-brand-red: #d12122; /* primary red          */
+  --color-brand-orange: #ef7c00; /* secondary orange     */
+  --color-navy: #14214d; /* headings / dark UI   */
+  --color-muted: #5b6478; /* muted body text      */
+  --color-line: #e6e8ee; /* hairline borders     */
+  --color-offwhite: #f8f9fb; /* alternate sections   */
+
+  /* Typography */
+  --font-heading: var(--font-poppins), "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Layered shadows */
+  --shadow-soft: 0 1px 2px rgb(20 33 77 / 0.04), 0 16px 40px -16px rgb(20 33 77 / 0.12);
+  --shadow-card: 0 1px 2px rgb(20 33 77 / 0.05), 0 8px 24px -12px rgb(20 33 77 / 0.1);
+  --shadow-glow: 0 10px 30px -8px rgb(209 33 34 / 0.45), 0 8px 24px -10px rgb(239 124 0 / 0.5);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   BASE
+   ───────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  /* Offset anchors for the sticky header */
+  scroll-padding-top: 7rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-navy);
+  background-color: #ffffff;
+  /* Never pure black — navy is our darkest tone */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em; /* tight tracking */
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Brand text selection */
+::selection {
+  background-color: #d12122;
+  color: #ffffff;
+}
+
+/* Custom scrollbar (WebKit) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f8f9fb;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #d12122, #ef7c00);
+  border-radius: 9999px;
+  border: 2px solid #f8f9fb;
+}
+::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.08);
+}
+
+/* Custom scrollbar (Firefox) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d12122 #f8f9fb;
+}
+
+/* Visible, on-brand focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid #ef7c00;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   BRAND UTILITIES
+   ───────────────────────────────────────────────────────────── */
+
+/* Primary CTA — red → orange gradient with a soft glow on hover */
+.btn-gradient {
+  background-image: linear-gradient(135deg, #d12122, #ef7c00);
+  color: #ffffff;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+.btn-gradient:hover {
+  box-shadow:
+    0 10px 30px -8px rgb(209 33 34 / 0.45),
+    0 8px 24px -10px rgb(239 124 0 / 0.5);
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+.btn-gradient:active {
+  transform: translateY(0);
+}
+
+/* Gradient text highlight */
+.text-gradient-brand {
+  background-image: linear-gradient(135deg, #d12122, #ef7c00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass / frosted surface used by the scrolled navbar */
+.glass {
+  background-color: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+}
+
+/* Soft layered card */
+.card-soft {
+  background-color: #ffffff;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem; /* rounded-xl */
+  box-shadow:
+    0 1px 2px rgb(20 33 77 / 0.04),
+    0 16px 40px -16px rgb(20 33 77 / 0.1);
+}
+
+/* Thin brand gradient rule (section dividers / underlines) */
+.gradient-line {
+  background-image: linear-gradient(135deg, #d12122, #ef7c00);
+}
+
+/* Infinite marquee (client logos) */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+.group:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Button shine sweep (used on primary CTAs) */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.35) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* Gentle flame-flicker glow behind the emblem */
+@keyframes flame-flicker {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  30% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+  55% {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+  75% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+.flame-flicker {
+  animation: flame-flicker 3.4s ease-in-out infinite;
+}
+
+/* Slow floating shapes (hero decoration) */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.float-slow {
+  animation: float-y 7s ease-in-out infinite;
+}
+.float-slower {
+  animation: float-y 10s ease-in-out infinite;
+}
+
+/* Animated blob morph (hero gradients) */
+@keyframes blob-morph {
+  0%,
+  100% {
+    border-radius: 58% 42% 55% 45% / 55% 48% 52% 45%;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    border-radius: 45% 55% 48% 52% / 48% 55% 45% 52%;
+    transform: scale(1.06) rotate(6deg);
+  }
+}
+.blob-morph {
+  animation: blob-morph 14s ease-in-out infinite;
+}
+
+/* Gentle breathing pulse used by the floating action buttons */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+/* Pause the pulse while the user is interacting */
+.group:hover .pulse-ring {
+  animation-play-state: paused;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FIRST-PAINT ENTRANCES — CSS-only on purpose.
+   These start when the (render-blocking) stylesheet arrives, i.e.
+   BEFORE React hydration, so LCP content paints immediately on
+   slow devices instead of waiting for JS. Base state is visible;
+   keyframes hold the hidden state only while running (fill:both).
+   ───────────────────────────────────────────────────────────── */
+@keyframes page-in {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+.page-enter {
+  animation: page-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-in {
+  from {
+    transform: translateY(26px);
+  }
+  to {
+    transform: none;
+  }
+}
+.hero-in {
+  animation: hero-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-pop {
+  from {
+    transform: scale(0.965);
+  }
+  to {
+    transform: none;
+  }
+}
+.hero-pop {
+  animation: hero-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.hero-line {
+  transform-origin: left;
+  animation: hero-line 0.55s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PRELOADER — pure CSS timing so the overlay lifts at a fixed
+   time from first paint (independent of hydration speed).
+   `html.preloaded` (set by a tiny inline head script when this
+   session already saw the preloader) removes it before paint.
+   ───────────────────────────────────────────────────────────── */
+@keyframes preloader-lift {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #14214d;
+  animation: preloader-lift 0.4s 1.3s ease-in-out forwards;
+}
+html.preloaded .preloader-overlay {
+  display: none;
+}
+@keyframes preloader-emblem {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.preloader-emblem {
+  animation: preloader-emblem 0.5s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes preloader-bar {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+.preloader-bar {
+  animation: preloader-bar 0.9s 0.15s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ACCESSIBILITY — honour reduced-motion preferences
+   ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Preloader is skipped entirely for reduced motion */
+  .preloader-overlay {
+    display: none !important;
+  }
+}
