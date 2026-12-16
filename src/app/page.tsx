@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "Design, installation, testing and maintenance of fire sprinkler, hydrant, alarm, gas suppression and extinguisher systems for industries across India. Request a quote.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "ANTUM Fire Solutions — Protecting Industries. Securing Lives.",
+    title: "ANTUM Fire Solutions — Protecting Lives. Preserving Futures.",
     description:
       "End-to-end fire protection: survey, design, installation, commissioning and scheduled maintenance for factories, warehouses, power plants, oil & gas and more.",
   },
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
 
 /**
  * HOME PAGE
- * 1 Hero · 2 Stats · 3 About preview · 4 Services · 5 Why choose us
- * 6 How we work · 7 Industries · 8 Featured projects · 9 Testimonials
- * 10 Client marquee · 11 CTA banner · 12 FAQ
+ * 1 Hero · 2 Stats · 3 About preview · 4 Client marquee · 5 Services
+ * 6 Why choose us · 7 How we work · 8 Industries · 9 Featured projects
+ * 10 Testimonials · 11 CTA banner · 12 FAQ
  */
 export default function HomePage() {
   return (
@@ -37,13 +37,13 @@ export default function HomePage() {
       <Hero />
       <StatsStrip />
       <AboutPreview />
+      <ClientMarquee />
       <ServicesSection />
       <WhyChooseUs />
       <ProcessTimeline />
       <IndustriesStrip />
       <FeaturedProjects />
       <Testimonials />
-      <ClientMarquee />
       <CtaBanner />
       <FaqSection />
     </>

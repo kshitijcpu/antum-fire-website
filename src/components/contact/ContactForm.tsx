@@ -7,12 +7,16 @@ import { AlertCircle, CheckCircle2, Loader2, Paperclip, Send } from "lucide-reac
 import { serviceInterestOptions } from "@/config/data";
 import { site } from "@/config/site";
 import HoneypotField from "@/components/ui/HoneypotField";
-import { EMAIL_REGEX, PHONE_REGEX, inputClass, submitEnquiry } from "@/lib/contact";
+import {
+  ALLOWED_ATTACHMENT_RE,
+  EMAIL_REGEX,
+  MAX_ATTACHMENT_BYTES,
+  PHONE_REGEX,
+  inputClass,
+  submitEnquiry,
+} from "@/lib/contact";
 
 type Errors = Partial<Record<"name" | "email" | "phone" | "message" | "attachment", string>>;
-
-const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
-const ALLOWED_ATTACHMENT_RE = /\.(pdf|dwg|jpe?g|png|xlsx)$/i;
 
 /**
  * CONTACT — enquiry form with client-side validation, inline errors,
@@ -22,7 +26,9 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [enquiryId, setEnquiryId] = useState("");
   const [fileName, setFileName] = useState("");
+  const [attachmentFile, setAttachmentFile] = useState<File | null>(null);
   const startedAt = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -71,17 +77,23 @@ export default function ContactForm() {
       service: String(fd.get("service") ?? "") || "General enquiry",
       message: String(fd.get("message") ?? ""),
       attachment: fileName || undefined,
+      attachmentFile,
       honeypot: String(fd.get("company_website") ?? ""),
       tookMs: Date.now() - startedAt.current,
     });
 
     if (res.ok) {
       setStatus("done");
+      setEnquiryId(res.id ?? "");
       form.reset();
       setFileName("");
+      setAttachmentFile(null);
     } else {
       setStatus("error");
-      setErrorMsg(res.message ?? `We couldn't send that right now — please try again or call ${site.phone}.`);
+      setErrorMsg(
+        res.message ??
+          `We couldn't send that right now — please try again or call ${site.phones.map((p) => p.display).join(" / ")}.`,
+      );
     }
   };
 
@@ -104,11 +116,20 @@ export default function ContactForm() {
           <CheckCircle2 className="size-8" aria-hidden="true" />
         </motion.span>
         <h3 className="mt-5 font-heading text-xl font-bold text-navy">Message sent!</h3>
+        {enquiryId && (
+          <p className="mt-1.5 rounded-full bg-offwhite px-3 py-1 text-xs font-semibold text-navy">
+            Reference ID: {enquiryId}
+          </p>
+        )}
         <p className="mt-2 max-w-sm text-sm text-muted">
           Thanks — a specialist will get back to you within one business hour. For anything
           urgent, call{" "}
-          <a href={site.phoneHref} className="font-semibold text-brand-red hover:underline">
-            {site.phone}
+          <a href={site.phones[0].href} className="font-semibold text-brand-red hover:underline">
+            {site.phones[0].display}
+          </a>{" "}
+          or{" "}
+          <a href={site.phones[1].href} className="font-semibold text-brand-red hover:underline">
+            {site.phones[1].display}
           </a>
           .
         </p>
@@ -287,12 +308,14 @@ export default function ContactForm() {
                 const file = e.target.files?.[0];
                 if (!file) {
                   setFileName("");
+                  setAttachmentFile(null);
                   setErrors((prev) => ({ ...prev, attachment: undefined }));
                   return;
                 }
                 if (!ALLOWED_ATTACHMENT_RE.test(file.name)) {
                   e.target.value = "";
                   setFileName("");
+                  setAttachmentFile(null);
                   setErrors((prev) => ({
                     ...prev,
                     attachment: "Allowed formats: PDF, DWG, JPG, PNG, or XLSX.",
@@ -302,6 +325,7 @@ export default function ContactForm() {
                 if (file.size > MAX_ATTACHMENT_BYTES) {
                   e.target.value = "";
                   setFileName("");
+                  setAttachmentFile(null);
                   setErrors((prev) => ({
                     ...prev,
                     attachment: "File must be 10 MB or smaller.",
@@ -310,6 +334,7 @@ export default function ContactForm() {
                 }
                 setErrors((prev) => ({ ...prev, attachment: undefined }));
                 setFileName(file.name);
+                setAttachmentFile(file);
               }}
               className="block w-full text-xs text-muted file:mr-3 file:rounded-full file:border-0 file:bg-offwhite file:px-4 file:py-2 file:text-xs file:font-semibold file:text-navy hover:file:bg-line/70"
             />

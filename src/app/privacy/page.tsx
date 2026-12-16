@@ -37,8 +37,8 @@ export default function PrivacyPage() {
           <LegalSection heading="2. Information we collect">
             <p>
               <strong className="text-navy">Information you give us:</strong> name, phone, email,
-              company, service interest and any message or files you submit through our enquiry,
-              quote or careers forms.
+              company, service interest and any message or files you submit through our enquiry or
+              quote forms.
             </p>
             <p>
               <strong className="text-navy">Information collected automatically:</strong> basic
@@ -51,7 +51,6 @@ export default function PrivacyPage() {
             <ul className="list-disc space-y-1.5 pl-5">
               <li>To respond to enquiries and send quotes you requested</li>
               <li>To schedule site visits and deliver services you engage us for</li>
-              <li>To process job applications</li>
               <li>To improve the website and understand what content is useful</li>
               <li>To meet legal and safety-recordkeeping obligations</li>
             </ul>
@@ -99,8 +98,12 @@ export default function PrivacyPage() {
                 {site.email}
               </a>{" "}
               · <strong className="text-navy">{site.address}</strong> ·{" "}
-              <a href={site.phoneHref} className="font-semibold text-navy hover:text-brand-red">
-                {site.phone}
+              <a href={site.phones[0].href} className="font-semibold text-navy hover:text-brand-red">
+                {site.phones[0].display}
+              </a>{" "}
+              /{" "}
+              <a href={site.phones[1].href} className="font-semibold text-navy hover:text-brand-red">
+                {site.phones[1].display}
               </a>
             </p>
           </LegalSection>

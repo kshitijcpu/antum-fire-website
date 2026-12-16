@@ -48,13 +48,16 @@ export default function CtaBanner({
                 Request a Quote
               </Link>
             </Magnetic>
-            <a
-              href={site.phoneHref}
-              className="inline-flex items-center gap-2 rounded-full border-2 border-white/70 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
-            >
-              <Phone className="size-4" aria-hidden="true" />
-              {site.phone}
-            </a>
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border-2 border-white/70 px-5 py-3 text-sm font-bold text-white">
+              <Phone className="size-4 shrink-0" aria-hidden="true" />
+              <a href={site.phones[0].href} className="transition hover:text-white/80 hover:underline">
+                {site.phones[0].display}
+              </a>
+              <span className="text-white/50" aria-hidden="true">/</span>
+              <a href={site.phones[1].href} className="transition hover:text-white/80 hover:underline">
+                {site.phones[1].display}
+              </a>
+            </div>
           </div>
         </div>
       </div>

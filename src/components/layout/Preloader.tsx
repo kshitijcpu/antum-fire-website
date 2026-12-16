@@ -44,6 +44,9 @@ export default function Preloader() {
         <span className="mt-3 text-[0.65rem] font-semibold tracking-[0.35em] text-white/50 uppercase">
           {site.name}
         </span>
+        <span className="mt-1.5 text-[0.6rem] font-medium tracking-[0.22em] text-brand-orange/85 uppercase">
+          {site.tagline}
+        </span>
       </div>
     </div>
   );

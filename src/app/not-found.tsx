@@ -53,8 +53,7 @@ export default function NotFound() {
             ["Services", "/services"],
             ["Products", "/products"],
             ["Projects", "/projects"],
-            ["Blog", "/blog"],
-            ["Careers", "/careers"],
+            ["About", "/about"],
           ].map(([label, href]) => (
             <Link key={href} href={href} className="transition-colors hover:text-brand-red">
               {label}

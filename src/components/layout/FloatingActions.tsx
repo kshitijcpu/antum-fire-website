@@ -44,7 +44,7 @@ export default function FloatingActions() {
         />
         <a
           href={site.phoneHref}
-          aria-label={`Call us: ${site.phone}`}
+          aria-label={`Call us: ${site.phones.map((p) => p.display).join(" or ")}`}
           className="btn-gradient relative flex size-12 items-center justify-center rounded-full text-white shadow-lg"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
@@ -54,7 +54,7 @@ export default function FloatingActions() {
 
         {/* Tooltip */}
         <span className="pointer-events-none absolute top-1/2 right-full mr-3 -translate-y-1/2 rounded-lg bg-navy px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-white opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100">
-          {site.phone}
+          {site.phones.map((p) => p.display).join(" / ")}
         </span>
       </div>
     </div>

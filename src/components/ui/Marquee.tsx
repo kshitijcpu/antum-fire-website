@@ -8,22 +8,31 @@ export default function Marquee({
   items,
   speed = 32, // seconds per loop
 }: {
-  items: { name: string }[];
+  items: { name: string; logo: string; darkBg?: boolean }[];
   speed?: number;
 }) {
   const row = (key: string, hidden: boolean) => (
     <div
       key={key}
-      className="flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16"
+      className="flex shrink-0 items-center gap-8 pr-8 sm:gap-10 sm:pr-10"
       aria-hidden={hidden}
     >
       {items.map((item, i) => (
-        <span
+        <div
           key={`${key}-${i}`}
-          className="font-heading text-lg font-bold tracking-wide whitespace-nowrap text-navy/60 grayscale transition-all duration-300 hover:grayscale-0 hover:text-navy sm:text-2xl"
+          title={item.name}
+          className={`flex h-16 w-40 shrink-0 items-center justify-center rounded-xl border border-line/70 px-4 py-2.5 shadow-xs transition-all duration-300 hover:border-brand-red/30 hover:shadow-sm sm:h-20 sm:w-44 ${
+            item.darkBg ? "bg-navy" : "bg-white"
+          }`}
         >
-          {item.name}
-        </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={item.logo}
+            alt={hidden ? "" : item.name}
+            loading="lazy"
+            className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover/item:scale-105"
+          />
+        </div>
       ))}
     </div>
   );

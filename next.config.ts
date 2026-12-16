@@ -4,9 +4,7 @@ const nextConfig: NextConfig = {
   // Hide the floating Next.js DevTools ("N") badge in development
   devIndicators: false,
   poweredByHeader: false,
-  // Static HTML export (`out/`) — upload directly to GoDaddy `public_html/`
-  // (also compatible with Netlify, Vercel, Cloudflare Pages, and GitHub Pages).
-  output: "export",
+  // Node.js / Vercel deployment (required for `/api/contact/` Route Handler)
   trailingSlash: true,
   images: {
     unoptimized: true,

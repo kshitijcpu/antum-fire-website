@@ -122,13 +122,20 @@ export default function Navbar({ scrolled }: { scrolled: boolean }) {
         {/* ── Right actions ────────────────────────────────── */}
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Click-to-call (desktop) */}
-          <a
-            href={site.phoneHref}
-            className="hidden items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-navy transition-colors hover:border-brand-red/40 hover:text-brand-red xl:flex"
-          >
-            <Phone className="size-4 text-brand-red" aria-hidden="true" />
-            {site.phone}
-          </a>
+          <div className="hidden items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold text-navy xl:flex">
+            <Phone className="size-4 shrink-0 text-brand-red" aria-hidden="true" />
+            <div className="flex flex-col leading-tight">
+              {site.phones.map((p) => (
+                <a
+                  key={p.href}
+                  href={p.href}
+                  className="transition-colors hover:text-brand-red"
+                >
+                  {p.display}
+                </a>
+              ))}
+            </div>
+          </div>
 
           {/* Primary CTA */}
           <Link
@@ -292,13 +299,18 @@ export default function Navbar({ scrolled }: { scrolled: boolean }) {
 
               {/* Drawer footer — contact + socials */}
               <div className="border-t border-white/10 px-5 py-5">
-                <a
-                  href={site.phoneHref}
-                  className="flex items-center gap-2 text-sm font-semibold text-white hover:text-brand-orange"
-                >
-                  <Phone className="size-4 text-brand-orange" aria-hidden="true" />
-                  {site.phone}
-                </a>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                  {site.phones.map((p) => (
+                    <a
+                      key={p.href}
+                      href={p.href}
+                      className="flex items-center gap-2 text-sm font-semibold text-white hover:text-brand-orange"
+                    >
+                      <Phone className="size-4 text-brand-orange" aria-hidden="true" />
+                      {p.display}
+                    </a>
+                  ))}
+                </div>
                 <div className="mt-4">
                   <SocialIcons className="text-white/70" itemClassName="hover:text-brand-orange hover:border-brand-orange/50" />
                 </div>

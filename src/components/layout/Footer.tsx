@@ -5,7 +5,6 @@ import Link from "next/link";
 
 import { footerQuickLinks, footerServices, site } from "@/config/site";
 import SocialIcons from "@/components/ui/SocialIcons";
-import NewsletterForm from "./NewsletterForm";
 import BackToTop from "./BackToTop";
 
 /* Evaluated once at module load — stable during prerender (no `new Date()` in render) */
@@ -13,7 +12,7 @@ const YEAR = new Date().getFullYear();
 
 /**
  * Global footer — navy surface, 4 columns, gradient top rule,
- * socials, newsletter strip, copyright bar + back-to-top.
+ * socials, copyright bar + back-to-top.
  */
 export default function Footer() {
   const headingClass =
@@ -45,7 +44,10 @@ export default function Footer() {
               height={1726}
               className="h-12 w-auto"
             />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">
+            <p className="mt-4 font-heading text-sm font-semibold tracking-wide text-brand-orange">
+              {site.tagline}
+            </p>
+            <p className="mt-2.5 max-w-xs text-sm leading-relaxed text-white/70">
               {site.description}
             </p>
             <div className="mt-6">
@@ -103,17 +105,25 @@ export default function Footer() {
                 <span className="mt-0.5 size-8 shrink-0 rounded-lg bg-white/5 text-brand-orange flex items-center justify-center" aria-hidden="true">
                   <svg className="size-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .948.684l1.498 4.493a1 1 0 0 1-.502 1.21l-2.257 1.13a11.042 11.042 0 0 0 5.516 5.516l1.13-2.257a1 1 0 0 1 1.21-.502l4.493 1.498a1 1 0 0 1 .684.949V19a2 2 0 0 1-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                 </span>
-                <a href={site.phoneHref} className="transition-colors hover:text-brand-orange">
-                  {site.phone}
-                </a>
+                <div className="flex flex-col gap-1">
+                  {site.phones.map((p) => (
+                    <a key={p.href} href={p.href} className="transition-colors hover:text-brand-orange">
+                      {p.display}
+                    </a>
+                  ))}
+                </div>
               </li>
               <li className="flex gap-3">
                 <span className="mt-0.5 size-8 shrink-0 rounded-lg bg-white/5 text-brand-orange flex items-center justify-center" aria-hidden="true">
                   <svg className="size-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" /></svg>
                 </span>
-                <a href={site.emailHref} className="transition-colors hover:text-brand-orange">
-                  {site.email}
-                </a>
+                <div className="flex flex-col gap-1">
+                  {site.emails.map((e) => (
+                    <a key={e.href} href={e.href} className="transition-colors hover:text-brand-orange">
+                      {e.display}
+                    </a>
+                  ))}
+                </div>
               </li>
               <li className="flex gap-3">
                 <span className="mt-0.5 size-8 shrink-0 rounded-lg bg-white/5 text-brand-orange flex items-center justify-center" aria-hidden="true">
@@ -141,19 +151,6 @@ export default function Footer() {
               Request a Quote
             </Link>
           </div>
-        </div>
-
-        {/* ── Newsletter strip ────────────────────────────── */}
-        <div className="mt-14 grid items-center gap-6 rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8 lg:grid-cols-2">
-          <div>
-            <h2 className="font-heading text-lg font-bold text-white sm:text-xl">
-              Fire-safety insights, straight to your inbox
-            </h2>
-            <p className="mt-1.5 text-sm text-white/60">
-              Compliance updates, maintenance tips and industry news. No spam, unsubscribe anytime.
-            </p>
-          </div>
-          <NewsletterForm />
         </div>
       </div>
 

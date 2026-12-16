@@ -2,7 +2,7 @@ import { clientLogos } from "@/config/data";
 import Marquee from "@/components/ui/Marquee";
 import { Reveal } from "@/components/ui/Reveal";
 
-/** HOME · 10 — Infinite client-logo marquee (greyscale → colour on hover). */
+/** HOME · 4 — Infinite client-logo marquee (below Who we are). */
 export default function ClientMarquee() {
   return (
     <section className="border-y border-line py-12 sm:py-14" aria-label="Clients we work with">

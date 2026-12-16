@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, Phone, Truck } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, Truck, type LucideIcon } from "lucide-react";
 
 import { contactNextSteps, serviceInterestOptions } from "@/config/data";
 import { site } from "@/config/site";
@@ -10,7 +10,7 @@ import ContactForm from "@/components/contact/ContactForm";
 export const metadata: Metadata = {
   title: "Contact Us — Request a Quote | ANTUM Fire Solutions",
   description:
-    "Call [PHONE], email [EMAIL] or request a quote. Share your requirements and receive a transparent proposal from our fire-safety engineers.",
+    "Call +91 9759001116 or +91 9759001119, email antumfire@gmail.com or info@antumfire.com, or request a quote. Share your requirements and receive a transparent proposal from our fire-safety engineers.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact ANTUM Fire Solutions",
@@ -18,19 +18,28 @@ export const metadata: Metadata = {
   },
 };
 
-const contactCards = [
+type ContactCard = {
+  icon: LucideIcon;
+  label: string;
+  value?: string;
+  href: string | null;
+  links?: ReadonlyArray<{ display: string; href: string }>;
+  note: string;
+};
+
+const contactCards: ContactCard[] = [
   {
     icon: Phone,
     label: "Phone",
-    value: site.phone,
-    href: site.phoneHref,
+    links: site.phones,
+    href: null,
     note: "Mon–Sat, 9 AM – 6 PM",
   },
   {
     icon: Mail,
     label: "Email",
-    value: site.email,
-    href: site.emailHref,
+    links: site.emails,
+    href: null,
     note: "Replies within 1 business hour",
   },
   {
@@ -85,7 +94,7 @@ export default function ContactPage() {
             </Reveal>
 
             <RevealGroup className="mt-8 grid gap-4 sm:grid-cols-2" stagger={0.08}>
-              {contactCards.map(({ icon: Icon, label, value, href, note }) => {
+              {contactCards.map(({ icon: Icon, label, value, href, links, note }) => {
                 const content = (
                   <>
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-offwhite text-brand-red transition-colors group-hover:bg-gradient-to-br group-hover:from-brand-red group-hover:to-brand-orange group-hover:text-white">
@@ -95,9 +104,23 @@ export default function ContactPage() {
                       <span className="block text-xs font-semibold tracking-wide text-muted uppercase">
                         {label}
                       </span>
-                      <span className="mt-0.5 block truncate text-sm font-bold text-navy group-hover:text-brand-red">
-                        {value}
-                      </span>
+                      {links ? (
+                        <span className="mt-0.5 flex flex-col gap-0.5">
+                          {links.map((item) => (
+                            <a
+                              key={item.href}
+                              href={item.href}
+                              className="block break-all text-sm font-bold text-navy transition-colors hover:text-brand-red"
+                            >
+                              {item.display}
+                            </a>
+                          ))}
+                        </span>
+                      ) : (
+                        <span className="mt-0.5 block text-sm font-bold text-navy group-hover:text-brand-red">
+                          {value}
+                        </span>
+                      )}
                       <span className="mt-0.5 block text-xs text-muted">{note}</span>
                     </span>
                   </>
@@ -112,8 +135,8 @@ export default function ContactPage() {
                     href={href}
                     target={href.startsWith("http") ? "_blank" : undefined}
                     rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className={cls}
-                    title={`Contact via ${label}`}
+                    className={`${cls} sm:col-span-2`}
+                    title={`Open ${label}`}
                   >
                     {content}
                   </a>
@@ -170,14 +193,11 @@ export default function ContactPage() {
       {/* ── Map + address overlay ────────────────────────── */}
       <section className="relative" aria-label="Office location map">
         <div className="relative h-[380px] w-full sm:h-[440px]">
-          {/*
-            Google Maps embed (no API key needed with the `q` + `output=embed` form).
-            TODO: replace the query with your real address/coordinates.
-          */}
+          {/* Live Google Maps embed for head office in Palghar (W) */}
           <iframe
             title="ANTUM Fire Solutions location on Google Maps"
-            src={`https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`}
-            className="absolute inset-0 h-full w-full border-0 grayscale-[0.3]"
+            src={site.mapEmbedSrc}
+            className="absolute inset-0 h-full w-full border-0"
             loading="lazy"
             sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             referrerPolicy="no-referrer-when-downgrade"
@@ -185,7 +205,7 @@ export default function ContactPage() {
           />
 
           {/* Styled address card overlay */}
-          <div className="pointer-events-none absolute bottom-5 left-1/2 w-[min(22rem,90%)] -translate-x-1/2 rounded-2xl border border-line bg-white/95 p-5 shadow-soft backdrop-blur sm:bottom-8 sm:left-8 sm:translate-x-0">
+          <div className="pointer-events-auto absolute bottom-5 left-1/2 w-[min(22rem,90%)] -translate-x-1/2 rounded-2xl border border-line bg-white/95 p-5 shadow-soft backdrop-blur sm:bottom-8 sm:left-8 sm:translate-x-0">
             <p className="text-xs font-semibold tracking-[0.15em] text-brand-red uppercase">
               Head office
             </p>
@@ -193,12 +213,16 @@ export default function ContactPage() {
               <MapPin className="mt-0.5 size-4 shrink-0 text-brand-orange" aria-hidden="true" />
               {site.address}
             </p>
-            <p className="mt-2 flex items-center gap-2.5 text-sm text-muted">
-              <Phone className="size-4 shrink-0 text-brand-orange" aria-hidden="true" />
-              <a href={site.phoneHref} className="font-semibold text-navy hover:text-brand-red">
-                {site.phone}
-              </a>
-            </p>
+            <div className="mt-2 flex items-start gap-2.5 text-sm text-muted">
+              <Phone className="mt-0.5 size-4 shrink-0 text-brand-orange" aria-hidden="true" />
+              <div className="flex flex-wrap gap-x-3 gap-y-0.5">
+                {site.phones.map((p) => (
+                  <a key={p.href} href={p.href} className="font-semibold text-navy hover:text-brand-red">
+                    {p.display}
+                  </a>
+                ))}
+              </div>
+            </div>
             <a
               href={site.mapHref}
               target="_blank"

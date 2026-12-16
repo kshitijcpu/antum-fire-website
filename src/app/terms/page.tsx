@@ -90,8 +90,12 @@ export default function TermsPage() {
                 {site.email}
               </a>{" "}
               ·{" "}
-              <a href={site.phoneHref} className="font-semibold text-navy hover:text-brand-red">
-                {site.phone}
+              <a href={site.phones[0].href} className="font-semibold text-navy hover:text-brand-red">
+                {site.phones[0].display}
+              </a>{" "}
+              /{" "}
+              <a href={site.phones[1].href} className="font-semibold text-navy hover:text-brand-red">
+                {site.phones[1].display}
               </a>
             </p>
           </LegalSection>

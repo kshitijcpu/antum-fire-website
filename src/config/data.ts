@@ -2,18 +2,14 @@
  * ─────────────────────────────────────────────────────────────
  *  CENTRAL CONTENT DATA (placeholder copy — replace later)
  *  Single source of truth for home, services, products,
- *  industries, projects, testimonials, blog, careers, etc.
+ *  industries, projects, testimonials, etc.
  * ─────────────────────────────────────────────────────────────
  */
 import {
-  Atom,
   Award,
-  BadgeCheck,
   Building2,
-  Boxes,
   ClipboardCheck,
   CloudDrizzle,
-  Cog,
   Droplets,
   Eye,
   Factory,
@@ -30,14 +26,11 @@ import {
   Layers,
   Lightbulb,
   PenTool,
-  Radiation,
   Ruler,
   Rocket,
   Server,
   Settings,
-  ShieldCheck,
   Siren,
-  Stamp,
   Stethoscope,
   Timer,
   Truck,
@@ -587,19 +580,18 @@ export const industries: Industry[] = [
 export type ProductCategory =
   | "Sprinkler Heads & Valves"
   | "Fire Hydrants & Landing Valves"
-  | "Fire Pumps"
-  | "Pipes & Fittings"
   | "Alarm Panels & Detectors"
   | "Extinguishers"
   | "Hose Reels & Hoses"
-  | "Suppression Cylinders"
-  | "Safety Signage";
+  | "Fire Hose Cabinets";
 
 export type Product = {
   slug: string;
   name: string;
   category: ProductCategory;
   spec: string;
+  image?: string;
+  images?: string[];
   icon: LucideIcon;
   features: string[];
   specs: { k: string; v: string }[];
@@ -609,13 +601,10 @@ export type Product = {
 export const productCategories: ProductCategory[] = [
   "Sprinkler Heads & Valves",
   "Fire Hydrants & Landing Valves",
-  "Fire Pumps",
-  "Pipes & Fittings",
   "Alarm Panels & Detectors",
   "Extinguishers",
   "Hose Reels & Hoses",
-  "Suppression Cylinders",
-  "Safety Signage",
+  "Fire Hose Cabinets",
 ];
 
 export const products: Product[] = [
@@ -624,6 +613,7 @@ export const products: Product[] = [
     name: "Pendent Sprinkler Heads (Standard / Fast Response)",
     category: "Sprinkler Heads & Valves",
     spec: "K80 · 68°C bulb · Brass, chrome finish",
+    image: "/images/products/pendent-sprinkler-head.webp",
     icon: Droplets,
     features: ["Quick-response and standard-response options", "Replaceable fusible element", "Colour-coded bulbs for temperature class"],
     specs: [
@@ -636,157 +626,107 @@ export const products: Product[] = [
     certs: ["IS 15144", "UL listed option", "FM option"],
   },
   {
-    slug: "sprinkler-alarm-valve",
-    name: "Sprinkler Alarm Check Valve Set",
+    slug: "upright-sprinkler-heads",
+    name: "Upright Sprinkler Heads (Standard / Fast Response)",
     category: "Sprinkler Heads & Valves",
-    spec: "Grooved/flanged · Water motor alarm · Retard chamber",
-    icon: Gauge,
-    features: ["Visible water-motor alarm", "Retard chamber for false-flow damping", "Pressure switch & flow switch ports"],
+    spec: "K80 · 68°C red bulb · Chrome finish · Exposed pipework",
+    image: "/images/products/upright-sprinkler-head.webp",
+    icon: Droplets,
+    features: ["Umbrella deflector for upward installation", "Ideal for exposed ceilings, warehouses & plant rooms", "Corrosion-resistant chrome-plated brass body"],
     specs: [
-      { k: "Size", v: '4″ / 6″ / 8″' },
-      { k: "Working pressure", v: "Up to 16 bar" },
-      { k: "Body", v: "Ductile iron, epoxy coated" },
-      { k: "Ends", v: "Grooved / flanged" },
+      { k: "K-Factor", v: "K80 (standard), K115 available" },
+      { k: "Temperature rating", v: "68°C / 79°C / 93°C" },
+      { k: "Thread", v: "½″ BSPT" },
+      { k: "Finish", v: "Chrome / brass" },
+      { k: "Approval", v: "ISI / UL / FM options" },
     ],
-    certs: ["IS 15101", "NFPA 13 compatible"],
+    certs: ["IS 15144", "UL listed option", "FM option"],
   },
   {
-    slug: "wet-alarm-valve",
-    name: "Wet System Check Valve",
+    slug: "sidewall-sprinkler-heads",
+    name: "Sidewall Sprinkler Heads (Horizontal)",
     category: "Sprinkler Heads & Valves",
-    spec: "Stainless internals · Pressure switches ready",
-    icon: Settings,
-    features: ["Full-flow check valve", "Tamper-resistant trim", "Switch/ gauge ports"],
+    spec: "K80 · 68°C bulb · Horizontal wall-mount deflector",
+    image: "/images/products/sidewall-sprinkler-head.webp",
+    icon: Droplets,
+    features: ["Directional deflector throws water outward across rooms", "Ideal for corridors, hotel rooms & offices without drop ceilings", "Compact chrome-plated brass frame"],
     specs: [
-      { k: "Size", v: '4″ – 12″' },
-      { k: "Pressure", v: "16 bar nominal" },
-      { k: "Coating", v: "Epoxy / stainless trim" },
+      { k: "K-Factor", v: "K80" },
+      { k: "Temperature rating", v: "68°C / 79°C" },
+      { k: "Thread", v: "½″ BSPT" },
+      { k: "Finish", v: "Chrome / brass" },
+      { k: "Approval", v: "ISI / UL / FM options" },
     ],
-    certs: ["NFPA 13", "IS 15101"],
+    certs: ["IS 15144", "UL listed option", "FM option"],
   },
   {
     slug: "landing-hydrant-valve",
-    name: "Landing / Wall Hydrant Valve",
+    name: "Single Outlet Landing / Wall Hydrant Valve",
     category: "Fire Hydrants & Landing Valves",
-    spec: "65 mm PN16 · Chromed brass · Hose coupling",
+    spec: "63 / 65 mm PN16 · Brass trim · Instantaneous coupling",
+    image: "/images/products/single-landing-hydrant-valve.webp",
     icon: Flame,
-    features: ["PN16 rated body", "Smooth quarter-turn operation", "Matched hose coupling options"],
+    features: ["IS 5290 compliant body", "Smooth handwheel screw-down operation", "Blank cap with retention chain included"],
     specs: [
-      { k: "Size", v: '65 mm (2½″)' },
+      { k: "Size", v: '63 / 65 mm (2½″)' },
       { k: "Pressure", v: "16 bar" },
-      { k: "Material", v: "Ductile iron / brass trim" },
-      { k: "Coupling", v: "Instantaneous / threaded" },
+      { k: "Material", v: "Cast iron / gunmetal / SS trim" },
+      { k: "Coupling", v: "Instantaneous female" },
     ],
-    certs: ["IS 13730", "NFPA 14"],
+    certs: ["IS 5290", "NFPA 14"],
   },
   {
-    slug: "yard-hydrant-monitors",
-    name: "Yard Hydrant Valve & Monitor Assembly",
+    slug: "double-landing-hydrant-valve",
+    name: "Double Outlet Hydrant Landing Valve (IS 5290)",
     category: "Fire Hydrants & Landing Valves",
-    spec: "100 mm pillar type · 360° monitor option",
+    spec: "Twin 63 mm outlets · Dual handwheels · Flanged 100 mm inlet",
+    image: "/images/products/double-landing-hydrant-valve.webp",
+    icon: Flame,
+    features: ["Dual independent screw-down handwheel valves", "Two 63 mm instantaneous outlets with blank caps & chains", "Heavy-duty flanged riser / yard connection"],
+    specs: [
+      { k: "Inlet", v: '100 mm (4″) flanged' },
+      { k: "Outlets", v: '2 × 63 mm instantaneous' },
+      { k: "Test pressure", v: "21 bar hydraulic" },
+      { k: "Standard", v: "IS 5290 Type B" },
+    ],
+    certs: ["IS 5290", "ISI marked"],
+  },
+  {
+    slug: "two-way-breeching-inlet",
+    name: "2-Way Fire Brigade Breeching Inlet",
+    category: "Fire Hydrants & Landing Valves",
+    spec: "Twin 63 mm male inlets · 100 mm flanged outlet · Non-return valves",
+    image: "/images/products/2-way-breeching-inlet.webp",
     icon: Landmark,
-    features: ["Pillar hydrants with breeching inlets", "Ground-level shut-off", "Monitor/foam nozzle options"],
+    features: ["Built-in spring-loaded non-return check valves", "Twin 63 mm male instantaneous inlets with blank caps", "Allows fire brigade tender pumping directly into wet/dry risers"],
     specs: [
-      { k: "Inlet", v: '100 mm (4″)' },
-      { k: "Outlets", v: '2 × 65 mm breeching' },
-      { k: "Coating", v: "Signal red epoxy" },
+      { k: "Inlets", v: '2 × 63 mm male instantaneous' },
+      { k: "Outlet", v: '100 mm (4″) flanged' },
+      { k: "Finish", v: "Signal red epoxy" },
     ],
-    certs: ["IS 13730", "NFPA 14"],
+    certs: ["IS 904", "BS 5041 compatible"],
   },
   {
-    slug: "jockey-pump",
-    name: "Jockey Pump (Horizontal Multistage)",
-    category: "Fire Pumps",
-    spec: "Stainless multistage · 2–12 m³/h · Pressure maintaining",
-    icon: Settings,
-    features: ["Maintains system standby pressure", "Minimises main-pump starts", "Stainless impeller for longevity"],
+    slug: "four-way-breeching-inlet",
+    name: "4-Way Fire Brigade Breeching Inlet",
+    category: "Fire Hydrants & Landing Valves",
+    spec: "Quad 63 mm male inlets · 150 mm flanged outlet · High-rise risers",
+    image: "/images/products/4-way-breeching-inlet.webp",
+    icon: Landmark,
+    features: ["Four 63 mm male instantaneous inlets with non-return valves", "Chained blank caps protect couplings against dust & debris", "Designed for high-rise buildings, malls & industrial complexes"],
     specs: [
-      { k: "Flow", v: "2–12 m³/h (sized to system)" },
-      { k: "Head", v: "Up to 150 m" },
-      { k: "Motor", v: "TEFC, IE3 efficiency" },
-      { k: "Control", v: "Pressure switch / VFD option" },
+      { k: "Inlets", v: '4 × 63 mm male instantaneous' },
+      { k: "Outlet", v: '150 mm (6″) flanged' },
+      { k: "Finish", v: "Signal red epoxy" },
     ],
-    certs: ["NFPA 20 compatible", "IS 15772 compatible"],
-  },
-  {
-    slug: "main-electric-fire-pump",
-    name: "Main Electric Fire Pump (Horizontal Split Case)",
-    category: "Fire Pumps",
-    spec: "End-suction / split case · 50–600 m³/h · Auto-start controller",
-    icon: Zap,
-    features: ["Auto-start on system pressure drop", "Flow-tested at rated duty point", "Controller with event log"],
-    specs: [
-      { k: "Flow", v: "50–600 m³/h" },
-      { k: "Head", v: "Up to 180 m" },
-      { k: "Controller", v: "Fire-rated auto/manual" },
-      { k: "Test", v: "150% flow curve certified" },
-    ],
-    certs: ["NFPA 20", "IS 15772"],
-  },
-  {
-    slug: "diesel-fire-pump",
-    name: "Diesel Fire Pump Package",
-    category: "Fire Pumps",
-    spec: "Dual-start batteries · Diesel engine · Fuel tank 8 h",
-    icon: Cog,
-    features: ["Independent of site power", "Daily-crank ready with alarms", "Sound-attenuated options"],
-    specs: [
-      { k: "Power", v: "15–250 kW diesel" },
-      { k: "Autonomy", v: "≥ 8 h fuel at duty point" },
-      { k: "Start", v: "12/24 V dual battery" },
-      { k: "Mounting", v: "Skid / trailer options" },
-    ],
-    certs: ["NFPA 20", "IS 15772"],
-  },
-  {
-    slug: "fire-rated-pipes-fittings",
-    name: "Fire-Rated Pipes & Fittings (GI / CPVC)",
-    category: "Pipes & Fittings",
-    spec: "GI Schedule 40 · CPVC Sch40/80 · Grooved & threaded",
-    icon: Layers,
-    features: ["Grooved, welded or threaded joints", "CPVC for corrosion-prone areas", "Full MTC traceability"],
-    specs: [
-      { k: "Materials", v: "GI, galvanised, CPVC" },
-      { k: "Sizes", v: '25 mm – 200 mm' },
-      { k: "Joints", v: "Grooved / threaded / flanged" },
-      { k: "Rating", v: "16–20 bar system" },
-    ],
-    certs: ["IS 1239 / IS 2413", "UL/FM CPVC options"],
-  },
-  {
-    slug: "grooved-couplings",
-    name: "Grooved Couplings & Fittings",
-    category: "Pipes & Fittings",
-    spec: "Ductile iron · UL/FM groove system · Sizes 1″–12″",
-    icon: Boxes,
-    features: ["Quick, flame-free assembly", "Expansion & vibration allowance", "Fullgroove/halfgroove options"],
-    specs: [
-      { k: "Sizes", v: '25 mm – 300 mm' },
-      { k: "Pressure", v: "Up to 25 bar" },
-      { k: "Gasket", v: "EPDM / nitrile" },
-    ],
-    certs: ["UL listed", "FM approved options"],
-  },
-  {
-    slug: "addressable-fire-panel",
-    name: "Addressable Fire Alarm Panel (1–8 Loop)",
-    category: "Alarm Panels & Detectors",
-    spec: "Touchscreen · 200+ points/loop · SNMP / BMS ready",
-    icon: Siren,
-    features: ["Exact device ID & pre-alarm levels", "Graphical cause & effect", "Remote monitoring options"],
-    specs: [
-      { k: "Capacity", v: "Up to 8 loops × 200 devices" },
-      { k: "Protocols", v: "Proprietary addressable" },
-      { k: "Interfaces", v: "RS-485, Ethernet, relay" },
-      { k: "Cabinets", v: "19″ rack / wall mount" },
-    ],
-    certs: ["IS 2189", "NFPA 72 compatible"],
+    certs: ["IS 904", "NFPA 14 compatible"],
   },
   {
     slug: "smoke-heat-detectors",
     name: "Smoke & Heat Detectors (Point / Duct / Beam)",
     category: "Alarm Panels & Detectors",
     spec: "Photoelectric · Thermal · Multi-sensor options",
+    image: "/images/products/smoke-detector.jpg",
     icon: Eye,
     features: ["Multi-sensor anti-false-alarm logic", "Duct detectors with airflow switch", "Beam detectors for large heights"],
     specs: [
@@ -801,6 +741,7 @@ export const products: Product[] = [
     name: "ABC Dry Powder Extinguishers (2–10 kg)",
     category: "Extinguishers",
     spec: "ISI marked · 55 bar tested · Wall brackets included",
+    image: "/images/products/abc-powder-extinguisher.jpg",
     icon: FireExtinguisher,
     features: ["Class A, B & C fires", "Pressure gauge & safety pin", "Refillable cylinders"],
     specs: [
@@ -816,10 +757,11 @@ export const products: Product[] = [
     name: "CO₂ Fire Extinguishers (2–7 kg)",
     category: "Extinguishers",
     spec: "Elec. non-conductive · No residue · Class B & E",
+    image: "/images/products/co2-extinguisher.jpg",
     icon: Zap,
     features: ["Safe on live electrical gear", "Zero residue on equipment", "Horn for controlled application"],
     specs: [
-      { k: "Capacity", v: "2 / 5 / 7 kg" },
+      { k: "Capacity", v: "2 / 4.5 / 5 / 7 kg" },
       { k: "Fire class", v: "B & E (electrical)" },
       { k: "Discharge time", v: "≥ 9–15 s" },
     ],
@@ -829,21 +771,107 @@ export const products: Product[] = [
     slug: "foam-extinguisher",
     name: "Foam (AFFF) Extinguishers",
     category: "Extinguishers",
-    spec: "9 L / 25 L trolley · Class A & B · Blanketing action",
+    spec: "9 L portable · Class A & B · Blanketing action",
+    image: "/images/products/foam-extinguisher.webp",
     icon: Layers,
-    features: ["AFFF fast knock-down", "Trolley units for larger risks", "Aspirating nozzle options"],
+    features: ["AFFF fast knock-down", "Protective vapour-sealing foam blanket", "Aspirating nozzle options"],
     specs: [
-      { k: "Capacity", v: "9 L / 25 L / 50 L" },
+      { k: "Capacity", v: "6 L / 9 L" },
       { k: "Fire class", v: "A & B" },
-      { k: "Tank", v: "Mild steel / HDPE" },
+      { k: "Tank", v: "Mild steel / HDPE lined" },
     ],
-    certs: ["IS 4308", "ISI marked"],
+    certs: ["IS 15683", "ISI marked", "CE"],
+  },
+  {
+    slug: "water-type-extinguisher",
+    name: "Water Type Fire Extinguisher (9 Litre)",
+    category: "Extinguishers",
+    spec: "Pressurized water (Class A) · 9 L · 14 bar working / 25 bar test",
+    image: "/images/products/water-type-extinguisher.webp",
+    icon: Droplets,
+    features: [
+      "Pressurized water discharge for Class A wood, paper & fabric fires",
+      "Stored-pressure squeeze-grip valve with visual pressure gauge",
+      "Non-toxic, clean cooling agent with wall mounting strap",
+    ],
+    specs: [
+      { k: "Capacity", v: "9 Litre" },
+      { k: "Fire class", v: "Class A (Wood, Paper, Fabric)" },
+      { k: "Working pressure", v: "14 bar" },
+      { k: "Test pressure", v: "25 bar" },
+    ],
+    certs: ["IS 15683", "ISI marked"],
+  },
+  {
+    slug: "powder-trolley-extinguisher",
+    name: "Dry Powder Trolley Extinguishers (25–75 kg)",
+    category: "Extinguishers",
+    spec: "Wheeled mobile unit · Class A, B & C · Industrial hazard protection",
+    image: "/images/products/powder-trolley-extinguisher.jpg",
+    icon: FireExtinguisher,
+    features: ["Heavy-duty wheeled chassis for one-person mobility", "High-discharge hose & controllable shut-off nozzle", "Ideal for fuel depots, warehouses & plant floors"],
+    specs: [
+      { k: "Capacity", v: "25 / 50 / 75 kg" },
+      { k: "Fire class", v: "A, B, C" },
+      { k: "Mounting", v: "Twin-wheel trolley" },
+      { k: "Approval", v: "CE / IS 16018" },
+    ],
+    certs: ["IS 16018", "CE marked"],
+  },
+  {
+    slug: "foam-trolley-extinguisher",
+    name: "Foam (AFFF) Trolley Extinguishers (25–50 L)",
+    category: "Extinguishers",
+    spec: "Wheeled mobile unit · Class A & B · High-capacity AFFF",
+    image: "/images/products/foam-trolley-extinguisher.jpg",
+    icon: Layers,
+    features: ["Rapid AFFF vapour-sealing blanket on liquid spills", "Heavy-duty wheeled frame with long discharge hose", "Built for chemical storage, loading bays & refineries"],
+    specs: [
+      { k: "Capacity", v: "25 / 50 L" },
+      { k: "Fire class", v: "A & B" },
+      { k: "Mounting", v: "Twin-wheel trolley" },
+      { k: "Tank", v: "Anti-corrosion lined steel" },
+    ],
+    certs: ["IS 16018", "CE marked"],
+  },
+  {
+    slug: "co2-trolley-extinguisher",
+    name: "CO₂ Trolley Fire Extinguishers (9–22.5 kg)",
+    category: "Extinguishers",
+    spec: "Wheeled mobile unit · Class B & Electrical · Long discharge horn",
+    image: "/images/products/co2-trolley-extinguisher.jpg",
+    icon: Zap,
+    features: ["High-capacity clean CO₂ discharge without residue", "Extended coiled hose & insulated horn nozzle", "Designed for transformer yards, substations & server halls"],
+    specs: [
+      { k: "Capacity", v: "9 / 22.5 kg" },
+      { k: "Fire class", v: "B & E (electrical)" },
+      { k: "Mounting", v: "Twin-wheel trolley" },
+      { k: "Valve", v: "Wheel-operated brass valve" },
+    ],
+    certs: ["IS 16018", "IS 2878 compatible"],
+  },
+  {
+    slug: "modular-ceiling-extinguisher",
+    name: "Ceiling Mounted Modular Fire Extinguisher (Automatic)",
+    category: "Extinguishers",
+    spec: "5 / 10 kg ABC · 68°C sprinkler bulb actuator · Unattended protection",
+    image: "/images/products/modular-ceiling-extinguisher.jpg",
+    icon: FireExtinguisher,
+    features: ["Automatic thermal activation via 68°C glass bulb sprinkler head", "Ceiling-suspended bracket for server racks, DG sets & paint booths", "Wide-angle ABC dry powder coverage without human intervention"],
+    specs: [
+      { k: "Capacity", v: "5 / 10 / 15 kg" },
+      { k: "Activation", v: "68°C automatic glass bulb" },
+      { k: "Fire class", v: "A, B, C & Electrical" },
+      { k: "Mounting", v: "Ceiling flange & pressure gauge" },
+    ],
+    certs: ["IS 15683", "ISI marked"],
   },
   {
     slug: "fire-hose-reels",
     name: "Fire Hose Reels (Manual / Semi-Auto)",
     category: "Hose Reels & Hoses",
     spec: "20 m × 19 mm nozzle jet · SS / CR steel drum",
+    image: "/images/products/fire-hose-reels.jpg",
     icon: Gauge,
     features: ["20 m reach with on-reel valve", "Nozzle with jet/spray control", "Cabinet with lock & glass"],
     specs: [
@@ -854,61 +882,107 @@ export const products: Product[] = [
     certs: ["IS 15145", "NFPA 14 compatible"],
   },
   {
-    slug: "layflat-jacketed-hose",
-    name: "Layflat Fire Hose (Jacketed)",
+    slug: "fire-hose-branch-pipe-nozzle",
+    name: "Fire Hose Branch Pipe & Nozzle (Brass / SS)",
     category: "Hose Reels & Hoses",
-    spec: "PU/EPDM lined · 10–15 bar · 20/30 m lengths",
-    icon: Truck,
-    features: ["High burst pressure safety margin", "Mildew & abrasion resistant jacket", "Coupled ends on request"],
+    spec: "63 mm instantaneous · Gunmetal / brass & stainless steel",
+    image: "/images/products/fire-hose-nozzle.webp",
+    icon: Flame,
+    features: ["Precision-machined solid jet nozzle for maximum throw", "Available in gunmetal/brass and corrosion-resistant stainless steel", "63 mm instantaneous male inlet fits standard hydrant hoses"],
     specs: [
-      { k: "Diameter", v: '45 / 63 / 70 mm (1¾″–2½″)' },
-      { k: "Working pressure", v: "10–15 bar" },
-      { k: "Length", v: "20 m / 30 m" },
+      { k: "Inlet", v: "63 mm instantaneous male" },
+      { k: "Nozzle bore", v: "12 / 16 / 20 / 25 mm" },
+      { k: "Material", v: "Gunmetal (LTB-2) / SS 304" },
+      { k: "Test pressure", v: "21 bar hydraulic" },
     ],
-    certs: ["NFPA 1961", "IS 13933"],
+    certs: ["IS 903", "ISI marked"],
   },
   {
-    slug: "fm200-cylinder-bank",
-    name: "FM-200 / Novec Suppression Cylinder Bank",
-    category: "Suppression Cylinders",
-    spec: "48/90/120 L cylinders · Enclosure tested · Solenoid valves",
-    icon: Atom,
-    features: ["Agent-purity certified fill", "Pressure switches & safety valves", "Cabinet or rack mounting"],
+    slug: "instantaneous-hose-coupling",
+    name: "Instantaneous Fire Hose Coupling (Brass / SS)",
+    category: "Hose Reels & Hoses",
+    spec: "63 mm male & female pair · Ribbed hose tail · IS 903",
+    image: "/images/products/instantaneous-hose-coupling.webp",
+    icon: Settings,
+    features: ["Spring-loaded twist-release locking lugs", "Serrated tailpiece for leak-free wire binding to 63 mm hose", "Available in forged brass/gunmetal and stainless steel"],
     specs: [
-      { k: "Agent", v: "FM-200 / Novec 1230 / IG-541" },
-      { k: "Cylinder size", v: "48 / 90 / 120 L" },
-      { k: "Discharge time", v: "≤ 10 s (typical)" },
-      { k: "Monitoring", v: "Pressure feedback" },
+      { k: "Size", v: '63 mm (2½″)' },
+      { k: "Type", v: "Male & female instantaneous pair" },
+      { k: "Material", v: "Gunmetal / SS 304" },
+      { k: "Test pressure", v: "21 bar" },
     ],
-    certs: ["ISO 14520", "NFPA 2001"],
+    certs: ["IS 903", "ISI marked"],
   },
   {
-    slug: "co2-cylinders",
-    name: "CO₂ Suppression Cylinders (Fixed System)",
-    category: "Suppression Cylinders",
-    spec: "45–70 kg fill · Manifold discharge · Pilot actuation",
-    icon: Radiation ?? Cog,
-    features: ["Total-flood or local application", "Mechanical/pilot actuation options", "High-pressure manifold design"],
-    specs: [
-      { k: "Fill", v: "45 / 55 / 70 kg" },
-      { k: "Pressure", v: "51.7 bar at 20°C" },
-      { k: "Activation", v: "Automatic / manual / remote" },
+    slug: "single-door-fire-hose-cabinet",
+    name: "Single Door Fire Hose Cabinet (Box)",
+    category: "Fire Hose Cabinets",
+    spec: "MS powder-coated · Glazed door · Break-glass key · Holds 1 × 63 mm hose & nozzle",
+    images: [
+      "/images/products/single-hose-cabinet-closed.webp",
+      "/images/products/single-hose-cabinet-open.jpg",
+      "/images/products/single-hose-cabinet-side.jpg",
     ],
-    certs: ["IS 15105", "NFPA 12"],
+    icon: Layers,
+    features: [
+      "Heavy-gauge CRCA mild steel cabinet in signal red powder coat",
+      "Front viewing glass with side break-glass key box & ventilation louvers",
+      "Accommodates 1 × 15 m / 30 m RRL hose and branch pipe nozzle",
+    ],
+    specs: [
+      { k: "Capacity", v: "1 × 63 mm hose + 1 branch pipe" },
+      { k: "Construction", v: "16 / 18 SWG CRCA steel, epoxy powder-coated" },
+      { k: "Door", v: "Single glazed door with cam lock & side key recess" },
+      { k: "Mounting", v: "Wall / pedestal mount, weather-hood top" },
+    ],
+    certs: ["IS 884 compatible", "NFPA 14 compatible"],
   },
   {
-    slug: "safety-signage",
-    name: "Safety Signage & Photoluminescent Boards",
-    category: "Safety Signage",
-    spec: "Exit / mandatory / hazard · ISO 7010 · Photolum option",
-    icon: Lightbulb,
-    features: ["ISO 7010 compliant pictograms", "Photoluminescent glow-in-dark options", "Custom site-wide signage plans"],
-    specs: [
-      { k: "Material", v: "AD vinyl, acrylic, photolum" },
-      { k: "Sizes", v: "A4 – A0 & custom" },
-      { k: "Standard", v: "ISO 7010 / IS 3597" },
+    slug: "double-door-fire-hose-cabinet",
+    name: "Double Door Fire Hose Cabinet (Box)",
+    category: "Fire Hose Cabinets",
+    spec: "Twin glazed doors · Holds 2 × 63 mm hoses & branch pipe · Lockable MS box",
+    images: [
+      "/images/products/double-hose-cabinet-closed.webp",
+      "/images/products/double-hose-cabinet-open.jpg",
+      "/images/products/double-hose-cabinet-empty.jpg",
     ],
-    certs: ["ISO 7010", "IS 3597"],
+    icon: Layers,
+    features: [
+      "Twin hinged viewing doors with central locking & handle bars",
+      "Internal twin hose cradles and dedicated vertical nozzle bracket",
+      "Weather-resistant sloped canopy for outdoor yard & indoor riser hydrants",
+    ],
+    specs: [
+      { k: "Capacity", v: "2 × 63 mm hoses + 1 branch pipe" },
+      { k: "Construction", v: "16 / 18 SWG CRCA steel, signal red finish" },
+      { k: "Doors", v: "Double glazed doors with lock & handles" },
+      { k: "Application", v: "Yard hydrants, industrial bays & podium risers" },
+    ],
+    certs: ["IS 884 compatible", "NFPA 14 compatible"],
+  },
+  {
+    slug: "hose-reel-extinguisher-cabinet",
+    name: "Hose Reel & Fire Extinguisher Combination Cabinet",
+    category: "Fire Hose Cabinets",
+    spec: "Dual compartment · Swing-arm hose reel + extinguisher bay · Glazed doors",
+    images: [
+      "/images/products/hose-reel-extinguisher-cabinet-closed.webp",
+      "/images/products/hose-reel-extinguisher-cabinet-open.webp",
+    ],
+    icon: Gauge,
+    features: [
+      "Combined compartment for 1 portable extinguisher and 1 swing-out hose reel",
+      "Rubber-beaded shatter-safe viewing windows on both doors",
+      "Integrated swing-arm hose reel pivots outward for rapid deployment",
+    ],
+    specs: [
+      { k: "Compartments", v: "Left: 1 extinguisher · Right: 1 hose reel" },
+      { k: "Hose reel", v: "20 / 30 m × 19 mm rubber hose on swing drum" },
+      { k: "Construction", v: "Heavy-duty powder-coated CRCA steel" },
+      { k: "Mounting", v: "Wall surface / recessed installation" },
+    ],
+    certs: ["IS 15145 compatible", "NFPA 14 compatible"],
   },
 ];
 
@@ -1095,19 +1169,23 @@ export const testimonials = [
 ];
 
 /* ════════════════════════════════════════════════════════════
-   CLIENT LOGOS (placeholder names for the marquee)
+   CLIENT LOGOS
    ════════════════════════════════════════════════════════════ */
-export const clientLogos = [
-  { name: "ACME LOGISTICS" },
-  { name: "NOVA PHARMA" },
-  { name: "GRIDWORKS POWER" },
-  { name: "BLUEHARBOR OIL" },
-  { name: "METRO MALLS" },
-  { name: "ORBIT DATA" },
-  { name: "STEELCRAFT INDUSTRIES" },
-  { name: "CAREPLUS HOSPITALS" },
-  { name: "SKYLINE TOWERS" },
-  { name: "AEROTECH SYSTEMS" },
+export const clientLogos: { name: string; logo: string; darkBg?: boolean }[] = [
+  { name: "Aarogyam Multispeciality Hospital", logo: "/images/clients/aarogyam-hospital.jpg" },
+  { name: "Delite Engineers", logo: "/images/clients/delite-engineers.png" },
+  { name: "Axelia", logo: "/images/clients/axelia.jpg" },
+  { name: "PD Motors", logo: "/images/clients/pd-motors.png" },
+  { name: "Tata Wiron", logo: "/images/clients/tata-wiron.png" },
+  { name: "Star — A TATA and TESCO Enterprise", logo: "/images/clients/star-enterprise.png" },
+  {
+    name: "Surya Multispeciality Hospital",
+    logo: "/images/clients/surya-hospital.png",
+    darkBg: true,
+  },
+  { name: "Reegal Industries", logo: "/images/clients/reegal-industries.webp" },
+  { name: "Novel Construction", logo: "/images/clients/novel-construction.png" },
+  { name: "Mahadev Techno Pvt. Ltd.", logo: "/images/clients/mahadev-techno.webp" },
 ];
 
 /* ════════════════════════════════════════════════════════════
@@ -1165,130 +1243,6 @@ export const team = [
   { name: "[NAME]", role: "Service Manager", bio: "Owns AMC SLAs, statutory tests and the service desk.", initials: "SM" },
   { name: "[NAME]", role: "HSE Lead", bio: "Audits, NOC documentation and site safety culture.", initials: "HL" },
   { name: "[NAME]", role: "Training & QA", bio: "Commissioning checklists and customer team drills.", initials: "TQ" },
-];
-
-export const certificationStrip = [
-  { icon: Stamp, label: "ISO 9001:2015", note: "Quality management" },
-  { icon: ShieldCheck, label: "Fire Dept. Licensed", note: "Approved contractor" },
-  { icon: BadgeCheck, label: "OEM Trained", note: "Panel & pump partners" },
-  { icon: FileCheck, label: "NFPA Compliant", note: "Design & installation" },
-  { icon: Award, label: "Labour Licence", note: "Statutory compliant" },
-  { icon: Landmark, label: "ESIC & GST", note: "Fully registered" },
-];
-
-/* ════════════════════════════════════════════════════════════
-   CERTIFICATIONS PAGE
-   ════════════════════════════════════════════════════════════ */
-export const certifications = [
-  { icon: Stamp, title: "ISO 9001:2015 — QMS", issuer: "[CERTIFYING BODY]", number: "[CERTIFICATE NO.]", validity: "Valid till [DATE]", note: "Quality management for design, installation and servicing of fire protection systems." },
-  { icon: ShieldCheck, title: "Fire Service Approved Contractor", issuer: "[STATE] FIRE SERVICE", number: "[LICENCE NO.]", validity: "Renewed [DATE]", note: "Empanelled for installation and NOC-related works with the state fire authority." },
-  { icon: BadgeCheck, title: "OEM Partnership — Pumps & Panels", issuer: "[OEM NAME]", number: "[PARTNER ID]", validity: "Active", note: "Authorised supply, installation and commissioning partner for fire pumps and alarm panels." },
-  { icon: FileCheck, title: "NFPA Practitioner Credentials", issuer: "NFPA-affiliated training", number: "[TRAINING REF]", validity: "Renewed biennially", note: "Key engineers hold current NFPA training in sprinkler, alarm and suppression design." },
-  { icon: Landmark, title: "Electrical Work Licence", issuer: "[AUTHORITY]", number: "[LICENCE NO.]", validity: "Valid till [DATE]", note: "Licensed for fire pump wiring, power circuits and control panel integrations." },
-  { icon: Award, title: "Third-Party Test Reports", issuer: "[LAB NAME]", number: "[REPORT REF]", validity: "Per project", note: "Hydrostatic, flow and discharge test reports issued by accredited third-party labs." },
-];
-
-export const standardsFollowed = [
-  { code: "NFPA 13", name: "Sprinkler Systems" },
-  { code: "NFPA 14", name: "Standpipe & Hose Systems" },
-  { code: "NFPA 20", name: "Fire Pumps" },
-  { code: "NFPA 25", name: "Water-Based System Testing" },
-  { code: "NFPA 72", name: "Fire Alarm & Detection" },
-  { code: "NFPA 2001", name: "Clean Agent Systems" },
-  { code: "IS 15101", name: "Sprinkler Systems (India)" },
-  { code: "IS 13730", name: "Hydrant Systems (India)" },
-  { code: "IS 2189", name: "Fire Alarm Systems (India)" },
-  { code: "Local Norms", name: "State Fire Service Rules" },
-];
-
-/* ════════════════════════════════════════════════════════════
-   CAREERS PAGE
-   ════════════════════════════════════════════════════════════ */
-export const culture = [
-  "Sites where your work visibly protects people — not paperwork for its own sake.",
-  "Certification sponsorship for engineers who want NFPA / OEM credentials.",
-  "Field-first culture: the person doing the job helps decide how it's done.",
-  "Safety applies to us first — our own crews get the same standard we sell.",
-];
-
-export const jobs = [
-  { title: "Fire Protection Engineer", type: "Full-time", location: "[CITY] / Site", exp: "3–6 years", team: "Design", blurb: "Hydraulic design, drawings and approval packages for sprinkler & hydrant projects." },
-  { title: "Site Supervisor — Installation", type: "Full-time", location: "[CITY] / Sites", exp: "5+ years", team: "Projects", blurb: "Lead piping and panel crews; own daily progress, quality and site safety." },
-  { title: "AMC Technician", type: "Full-time", location: "[CITY] region", exp: "2–4 years", team: "Service", blurb: "Preventive visits, statutory testing and breakdown response across client sites." },
-  { title: "Sales Engineer — Industrial", type: "Full-time", location: "[CITY]", exp: "3+ years", team: "Business Dev.", blurb: "Survey, solution mapping and proposals for factories, warehouses and campuses." },
-  { title: "Project Intern (Engineering)", type: "Internship", location: "[CITY]", exp: "Fresher", team: "Projects", blurb: "Support design & site teams; stipend + PPO for strong performers." },
-];
-
-/* ════════════════════════════════════════════════════════════
-   BLOG (3 seeded posts)
-   ════════════════════════════════════════════════════════════ */
-export type BlogPost = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: string;
-  date: string; // ISO
-  readMinutes: number;
-  author: string;
-  image: string;
-  body: string[]; // paragraphs
-};
-
-export const blogPosts: BlogPost[] = [
-  {
-    slug: "sprinkler-maintenance-checklist",
-    title: "The Quarterly Sprinkler Maintenance Checklist Facility Managers Actually Use",
-    excerpt:
-      "A practical, code-aligned checklist covering control valves, pumps, gauges and inspections — with the three items auditors flag most often.",
-    category: "Maintenance",
-    date: "2026-09-12",
-    readMinutes: 6,
-    author: "[AUTHOR NAME]",
-    image: "/images/blog/sprinkler.jpg",
-    body: [
-      "Most sprinkler failures aren't design failures — they're attention failures. A system that was perfect at commissioning drifts quietly: a valve left half-closed after maintenance, a gauge that stopped reading, a pump that hasn't been run in months. The fix is boring, repeatable, and enormously effective: a quarterly checklist.",
-      "Start with control valves. Every valve controlling a system zone should be accessible, sealed or supervised in the fully-open position, and free of corrosion. A quarter-turn check confirms nothing has crept shut. Next, gauges: all pressure gauges in range, with current inspection tags.",
-      "For the pump room, run the jockey pump and confirm it starts and stops at the right pressures. The main pump gets its weekly no-flow start (log it), and a full annual flow test verifies curve performance. Listen for cavitation, check packing leakage, and confirm fuel/battery readiness on diesel units.",
-      "The three items auditors flag most often: obstructed sprinkler heads (stored stock too close — keep the 450 mm clearance), missing inspection tags, and unsealed control valves. Fixing these three alone will clear the majority of observations.",
-      "Finally, document everything with photos and signatures. When your insurer or fire officer asks, a dated maintenance log is worth more than any verbal assurance. If you'd like the checklist as a branded PDF for your team, ask — we'll send it across.",
-    ],
-  },
-  {
-    slug: "clean-agent-vs-water-data-centres",
-    title: "Clean Agent or Water? Choosing Suppression for Data Centres and Server Rooms",
-    excerpt:
-      "FM-200, Novec 1230, CO₂ or pre-action sprinklers — a decision framework based on risk, cost, and how much downtime you can actually tolerate.",
-    category: "Systems",
-    date: "2026-08-28",
-    readMinutes: 8,
-    author: "[AUTHOR NAME]",
-    image: "/images/blog/data-centre.jpg",
-    body: [
-      "The instinct in any server room is 'no water'. But suppression choice isn't about preference — it's about the specific fire risks of your load, the room's containment, and your recovery-time objective.",
-      "Clean agents (FM-200, Novec 1230, IG-541) extinguish electrical and class-A fires in seconds with no residue, and they're safe for short human exposure at design concentrations. The cost: agent, cylinders and enclosure integrity testing. CO₂ is cheaper but displaces oxygen — it's only appropriate for unoccupied spaces with strong alarms.",
-      "Water, done right, is still excellent value: pre-action systems keep pipes dry until detection confirms a fire, dramatically reducing accidental-discharge risk. For large white space where enclosure integrity is hard to prove, a well-designed pre-action system can be the pragmatic answer.",
-      "A practical framework: if the room is small, high-value and sealable → clean agent. If it's vast, compartmentalised, and you can prove room integrity → compare pre-action total cost. If you have battery rooms, liquid loads, or smoke aspiration needs → mix solutions by zone.",
-      "Whatever you choose, two things decide real-world performance: detection speed (aspirating detection buys minutes) and maintenance discipline (agencies check pressure quarterly; hoses and nozzles need annual verification).",
-    ],
-  },
-  {
-    slug: "fire-noc-guide-first-time",
-    title: "Getting Your Fire NOC Without the Runaround: A First-Timer's Guide",
-    excerpt:
-      "What inspectors actually look for, the documents that stall applications, and how to prepare your site so approval moves in weeks, not months.",
-    category: "Compliance",
-    date: "2026-08-05",
-    readMinutes: 7,
-    author: "[AUTHOR NAME]",
-    image: "/images/blog/noc.jpg",
-    body: [
-      "Fire NOC delays are rarely about one big flaw — they're death by a thousand observations: an obstructed exit here, an expired extinguisher there, a drawing that doesn't match site reality. Inspectors aren't obstacles; they're looking for reasons to believe your building is safe. Give them those reasons in advance.",
-      "Start with documents: approved building drawings, system design drawings with hydraulic calculations, commissioning test reports, maintenance contracts and staff training records. Mismatched or outdated drawings are the single most common stall — align as-builts before filing.",
-      "On site, walk the escape routes yourself: are exits unlocked and unobstructed? Is emergency lighting tested? Do extinguishers have current service tags? Is the pump room accessible with clear signage? These are the items that generate observations.",
-      "Then the systems test: be ready to demonstrate alarm-to-panel communication, pump auto-start, and hydrant flow. A dry run with your AMC provider before the inspection means surprises are found by you, not by the inspector.",
-      "Finally, file complete, not fast. Applications with the full checklist close in weeks; incomplete ones bounce for months. If your NOC date is approaching and you'd rather not gamble, book a pre-inspection audit — we'll hand you the punch list before they do.",
-    ],
-  },
 ];
 
 /* ════════════════════════════════════════════════════════════

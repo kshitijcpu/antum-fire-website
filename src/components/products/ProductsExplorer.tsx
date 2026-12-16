@@ -1,12 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Check,
-  Download,
+  ChevronLeft,
+  ChevronRight,
   FileText,
   Search,
   X,
@@ -22,12 +24,99 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import GradientCard from "@/components/ui/GradientCard";
 import Lightbox from "@/components/ui/Lightbox";
 
-/* ── Product visual (icon tile) ─────────────────────────────── */
+/* ── Product visual (single photo, auto-scrolling gallery, or icon tile) ── */
 function ProductVisual({ product, large = false }: { product: Product; large?: boolean }) {
   const Icon = product.icon;
+  const reduce = useReducedMotion();
+  const slides = product.images?.length ? product.images : product.image ? [product.image] : [];
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (slides.length <= 1 || paused || reduce) return;
+    const id = window.setInterval(() => {
+      setIndex((prev) => (prev + 1) % slides.length);
+    }, 2800);
+    return () => window.clearInterval(id);
+  }, [slides.length, paused, reduce]);
+
+  if (slides.length > 0) {
+    const activeSrc = slides[index % slides.length];
+    return (
+      <div
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        className={`relative overflow-hidden border border-line/60 bg-white ${large ? "h-72 rounded-2xl" : "h-48 rounded-xl"}`}
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={activeSrc}
+            initial={reduce ? false : { opacity: 0, x: 18 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={reduce ? undefined : { opacity: 0, x: -18 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="relative h-full w-full"
+          >
+            <Image
+              src={activeSrc}
+              alt={slides.length > 1 ? `${product.name} — view ${index + 1} of ${slides.length}` : product.name}
+              fill
+              sizes={large ? "(max-width: 1024px) 100vw, 45vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+              className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        {slides.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIndex((prev) => (prev - 1 + slides.length) % slides.length);
+              }}
+              aria-label={`Previous ${product.name} image`}
+              className={`absolute top-1/2 left-2 z-10 -translate-y-1/2 rounded-full border border-line bg-white/90 p-1 text-navy shadow-sm transition hover:border-brand-orange hover:text-brand-red ${large ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+            >
+              <ChevronLeft className="size-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIndex((prev) => (prev + 1) % slides.length);
+              }}
+              aria-label={`Next ${product.name} image`}
+              className={`absolute top-1/2 right-2 z-10 -translate-y-1/2 rounded-full border border-line bg-white/90 p-1 text-navy shadow-sm transition hover:border-brand-orange hover:text-brand-red ${large ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+            >
+              <ChevronRight className="size-3.5" aria-hidden="true" />
+            </button>
+
+            <div className="absolute inset-x-0 bottom-2 z-10 flex justify-center gap-1.5">
+              {slides.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIndex(i);
+                  }}
+                  aria-label={`Show ${product.name} image ${i + 1}`}
+                  aria-current={i === index ? "true" : undefined}
+                  className={`h-1.5 rounded-full transition-all ${
+                    i === index ? "w-5 bg-brand-red" : "w-1.5 bg-navy/25 hover:bg-navy/50"
+                  }`}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    );
+  }
   return (
     <div
-      className={`relative grid place-items-center overflow-hidden bg-gradient-to-br from-offwhite to-white ${large ? "h-64 rounded-2xl" : "h-40 rounded-xl"}`}
+      className={`relative grid place-items-center overflow-hidden bg-gradient-to-br from-offwhite to-white ${large ? "h-72 rounded-2xl" : "h-48 rounded-xl"}`}
     >
       <span className="absolute size-40 rounded-full border border-line" aria-hidden="true" />
       <span className="absolute size-28 rounded-full border border-brand-red/15" aria-hidden="true" />
@@ -202,9 +291,9 @@ export default function ProductsExplorer() {
       <Lightbox open={!!detail} onClose={() => setDetail(null)} label={detail?.name ?? "Product details"}>
         {detail && (
           <div className="grid lg:grid-cols-[1.1fr_.9fr]">
-            {/* Visual + Datasheet */}
+            {/* Visual */}
             <div className="bg-offwhite p-6 sm:p-8">
-              <ProductVisual product={detail} large />
+              <ProductVisual key={detail.slug} product={detail} large />
 
               <div className="mt-4 rounded-2xl border border-line bg-white p-4">
                 <p className="text-xs font-bold tracking-wide text-navy uppercase">Certifications</p>
@@ -216,16 +305,6 @@ export default function ProductsExplorer() {
                   ))}
                 </div>
               </div>
-
-              {/* Datasheet */}
-              <a
-                href="/brochures/product-datasheet.pdf"
-                download
-                className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-navy px-5 py-2.5 text-xs font-bold text-navy transition hover:bg-navy hover:text-white"
-              >
-                <Download className="size-4" aria-hidden="true" />
-                Download datasheet (PDF)
-              </a>
             </div>
 
             {/* Details */}

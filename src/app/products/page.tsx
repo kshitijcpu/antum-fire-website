@@ -5,9 +5,9 @@ import ProductsExplorer from "@/components/products/ProductsExplorer";
 import CtaBanner from "@/components/ui/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "Products — Sprinkler Heads, Fire Pumps, Alarm Panels & Extinguishers",
+  title: "Products — Sprinkler Heads, Hydrants, Alarm Panels & Extinguishers",
   description:
-    "Fire safety equipment we supply and install: sprinkler heads & valves, hydrants, fire pumps, pipes, alarm panels, extinguishers, hose reels, suppression cylinders and signage.",
+    "Fire safety equipment we supply and install: sprinkler heads & valves, hydrants, alarm panels, extinguishers, hose reels and fire hose cabinets.",
   alternates: { canonical: "/products" },
   openGraph: {
     title: "Fire Safety Products & Equipment | ANTUM Fire Solutions",

@@ -22,31 +22,41 @@ function normalizeSiteUrl(value?: string): string {
   }
 }
 
+const MAP_QUERY = "The Edge, Behind ICICI Bank, Palghar West, Maharashtra 401404";
+
 export const site = {
   name: "ANTUM Fire Solutions",
   shortName: "ANTUM",
-  tagline: "Design · Install · Test · Maintain",
+  tagline: "Protecting Lives. Preserving Futures.",
   description:
     "ANTUM Fire Solutions designs, installs, tests and maintains fire fighting and fire protection systems for factories, warehouses, power plants, oil & gas, pharma, commercial and residential buildings.",
 
-  /* ── Contact Details (replace with your real business info) ── */
-  phone: "[PHONE]",
-  phoneHref: "tel:+910000000000",
-  email: "[EMAIL]",
-  emailHref: "mailto:hello@example.com",
-  address: "[ADDRESS]",
+  /* ── Contact Details ───────────────────────────────────────── */
+  phone: "+91 9759001116",
+  phoneHref: "tel:+919759001116",
+  secondaryPhone: "+91 9759001119",
+  secondaryPhoneHref: "tel:+919759001119",
+  phones: [
+    { display: "+91 9759001116", href: "tel:+919759001116" },
+    { display: "+91 9759001119", href: "tel:+919759001119" },
+  ],
+  email: "info@antumfire.com",
+  emailHref: "mailto:info@antumfire.com",
+  secondaryEmail: "antumfire@gmail.com",
+  secondaryEmailHref: "mailto:antumfire@gmail.com",
+  emails: [
+    { display: "antumfire@gmail.com", href: "mailto:antumfire@gmail.com" },
+    { display: "info@antumfire.com", href: "mailto:info@antumfire.com" },
+  ],
+  address: "206, The Edge, Behind ICICI Bank, Palghar (W), Maharashtra - 401404",
   hours: "Mon – Sat · 9:00 AM – 6:00 PM",
-  whatsappHref: "https://wa.me/910000000000",
-  mapHref: "https://www.google.com/maps",
+  whatsappHref: "https://wa.me/919759001116",
+  mapQuery: MAP_QUERY,
+  mapHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`,
+  mapEmbedSrc: `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`,
 
   /* ── SEO & Hosting ─────────────────────────────────────────── */
   metadataBase: normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
-  /**
-   * Optional: paste your Formspree URL here (or set NEXT_PUBLIC_FORMSPREE_ENDPOINT
-   * in .env.local) so enquiries deliver straight to your email on GoDaddy.
-   */
-  formspreeEndpoint: process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() || "",
-  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() || "",
 } as const;
 
 /** Primary navigation (navbar + mobile drawer). */
@@ -60,12 +70,7 @@ export const navLinks = [
 ] as const;
 
 /** Extra routes surfaced in the footer. */
-export const footerQuickLinks = [
-  ...navLinks,
-  { label: "Certifications", href: "/certifications" },
-  { label: "Careers", href: "/careers" },
-  { label: "Blog", href: "/blog" },
-] as const;
+export const footerQuickLinks = [...navLinks] as const;
 
 /** Service lines shown in the footer. */
 export const footerServices = [
@@ -80,9 +85,6 @@ export const footerServices = [
 /** Social profiles — replace with your real profile URLs. */
 export const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com", icon: "linkedin" },
-  { label: "Facebook", href: "https://www.facebook.com", icon: "facebook" },
-  { label: "Instagram", href: "https://www.instagram.com", icon: "instagram" },
-  { label: "YouTube", href: "https://www.youtube.com", icon: "youtube" },
 ] as const;
 
 export type SocialIcon = (typeof socials)[number]["icon"];

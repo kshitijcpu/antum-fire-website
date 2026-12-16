@@ -241,14 +241,22 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
                 </span>
               </a>
 
-              {/* Call button */}
-              <a
-                href={site.phoneHref}
-                className="flex items-center justify-center gap-2 rounded-2xl border-2 border-navy px-5 py-3.5 text-sm font-bold text-navy transition hover:bg-navy hover:text-white"
-              >
-                <Phone className="size-4" aria-hidden="true" />
-                Call {site.phone}
-              </a>
+              {/* Call numbers */}
+              <div className="flex flex-col items-center gap-1 rounded-2xl border-2 border-navy px-5 py-3 text-sm font-bold text-navy">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted">
+                  <Phone className="size-3.5 text-brand-red" aria-hidden="true" />
+                  Call us
+                </span>
+                <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
+                  <a href={site.phones[0].href} className="transition-colors hover:text-brand-red">
+                    {site.phones[0].display}
+                  </a>
+                  <span className="text-muted/50" aria-hidden="true">/</span>
+                  <a href={site.phones[1].href} className="transition-colors hover:text-brand-red">
+                    {site.phones[1].display}
+                  </a>
+                </div>
+              </div>
 
               {/* Trust note */}
               <p className="flex items-start gap-2 rounded-2xl border border-line bg-white p-4 text-xs leading-relaxed text-muted">

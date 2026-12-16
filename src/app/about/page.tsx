@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { Quote } from "lucide-react";
 
 import {
-  certificationStrip,
   coreValues,
   mission,
   stats,
@@ -236,34 +234,6 @@ export default function AboutPage() {
               </article>
             ))}
           </RevealGroup>
-        </div>
-      </section>
-
-      {/* ── Certifications strip ───────────────────────────── */}
-      <section className="border-y border-line bg-offwhite py-14" aria-label="Certifications and licences">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <p className="mb-8 text-center text-xs font-semibold tracking-[0.22em] text-muted uppercase">
-              Licensed, certified, audited
-            </p>
-          </Reveal>
-          <RevealGroup className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6" stagger={0.06}>
-            {certificationStrip.map(({ icon: Icon, label, note }) => (
-              <div
-                key={label}
-                className="group flex flex-col items-center rounded-xl border border-line bg-white px-3 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/40 hover:shadow-card"
-              >
-                <Icon className="mb-2 size-6 text-brand-red transition-colors group-hover:text-brand-orange" strokeWidth={1.8} aria-hidden="true" />
-                <p className="text-xs font-bold text-navy">{label}</p>
-                <p className="mt-0.5 text-[0.65rem] text-muted">{note}</p>
-              </div>
-            ))}
-          </RevealGroup>
-          <Reveal className="mt-7 text-center">
-            <Link href="/certifications" className="text-sm font-semibold text-navy transition-colors hover:text-brand-red">
-              View all certifications →
-            </Link>
-          </Reveal>
         </div>
       </section>
 
