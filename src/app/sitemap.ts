@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { projects, services } from "@/config/data";
+import { services } from "@/config/data";
 import { footerQuickLinks, site } from "@/config/site";
 
 export const dynamic = "force-static";
@@ -26,12 +26,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const projectRoutes = projects.map((p) => ({
-    url: `${BASE}/projects/${p.slug}/`,
-    lastModified: new Date(),
-    changeFrequency: "yearly" as const,
-    priority: 0.5,
-  }));
-
-  return [...staticRoutes, ...serviceRoutes, ...projectRoutes];
+  return [...staticRoutes, ...serviceRoutes];
 }

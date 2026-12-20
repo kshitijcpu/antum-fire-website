@@ -44,8 +44,8 @@ import {
    HOME — STATS STRIP
    ════════════════════════════════════════════════════════════ */
 export const stats = [
-  { label: "Projects Completed", value: 850, suffix: "+" },
-  { label: "Years Experience", value: 15, suffix: "+" },
+  { label: "Projects Completed", value: 50, suffix: "+" },
+  { label: "Years Experience", value: 10, suffix: "+" },
   { label: "Industries Served", value: 25, suffix: "+" },
   { label: "Client Satisfaction", value: 98, suffix: "%" },
 ] as const;
@@ -987,188 +987,6 @@ export const products: Product[] = [
 ];
 
 /* ════════════════════════════════════════════════════════════
-   PROJECTS
-   ════════════════════════════════════════════════════════════ */
-export type Project = {
-  slug: string;
-  title: string;
-  client: string;
-  location: string;
-  industry: string;
-  service: string;
-  year: string;
-  area: string;
-  systems: string[];
-  image: string;
-  gallery: string[];
-  challenge: string;
-  solution: string;
-  result: string;
-  stats: { label: string; value: number; suffix: string }[];
-};
-
-export const projects: Project[] = [
-  {
-    slug: "mega-warehouse-sprinkler-esfr",
-    title: "ESFR Sprinkler Upgrade — 45,000 m² Logistics Hub",
-    client: "[CLIENT NAME]",
-    location: "Bhiwandi, Maharashtra",
-    industry: "Warehouses & Logistics",
-    service: "Fire Sprinkler Systems",
-    year: "2025",
-    area: "45,000 m²",
-    systems: ["ESFR sprinklers", "Fire pump room", "Addressable alarm"],
-    image: "/images/projects/project-1.jpg",
-    gallery: ["/images/projects/project-1.jpg", "/images/industries/warehouse.jpg", "/images/projects/project-2.jpg"],
-    challenge:
-      "A live, high-bay warehouse with 12 m racking had no in-rack protection and could not shut down for retrofitting.",
-    solution:
-      "We phased ESFR ceiling heads alongside existing stock aisles, added a dedicated pump set and tied everything into a new addressable panel — working night shifts to avoid daylight downtime.",
-    result:
-      "Full coverage commissioned in 7 weeks with zero lost shipping days and a clean approval from the local fire authority.",
-    stats: [
-      { label: "Heads installed", value: 3800, suffix: "+" },
-      { label: "Downtime", value: 0, suffix: " days" },
-      { label: "Weeks to commission", value: 7, suffix: "" },
-    ],
-  },
-  {
-    slug: "pharma-campus-clean-agent",
-    title: "Clean-Agent Suppression — Pharma Clean Rooms",
-    client: "[CLIENT NAME]",
-    location: "Vadodara, Gujarat",
-    industry: "Pharmaceutical",
-    service: "Gas Suppression",
-    year: "2025",
-    area: "6,200 m²",
-    systems: ["Novec 1230", "VESDA aspirating detection", "Interlock matrix"],
-    image: "/images/projects/project-2.jpg",
-    gallery: ["/images/projects/project-2.jpg", "/images/industries/pharma.jpg", "/images/projects/project-3.jpg"],
-    challenge:
-      "Water-based suppression would destroy sterile formulations and halt validation for months.",
-    solution:
-      "Enclosure-integrity-tested Novec 1230 rooms with VESDA aspirating detection, pre-discharge alarms and a documented interlock matrix with HVAC dampers.",
-    result:
-      "Class-A discharge tests passed on first attempt; validation documentation accepted without a single re-submission.",
-    stats: [
-      { label: "Protected rooms", value: 14, suffix: "" },
-      { label: "Discharge test pass", value: 100, suffix: "%" },
-      { label: "First-pass approvals", value: 14, suffix: "/14" },
-    ],
-  },
-  {
-    slug: "data-centre-gas-suppression",
-    title: "FM-200 Retrofit — Tier-III Data Centre",
-    client: "[CLIENT NAME]",
-    location: "Hyderabad, Telangana",
-    industry: "Data Centres",
-    service: "Gas Suppression",
-    year: "2024",
-    area: "2,800 m² white space",
-    systems: ["FM-200 banks", "Air-sampling detection", "Zone valves"],
-    image: "/images/projects/project-3.jpg",
-    gallery: ["/images/projects/project-3.jpg", "/images/industries/data-centre.jpg", "/images/projects/project-1.jpg"],
-    challenge:
-      "An aging wet system over live servers needed replacement without powering down a single rack.",
-    solution:
-      "Staged overnight installation of FM-200 banks and air-sampling loops, room-by-room migration with temporary monitors during each cut-over.",
-    result:
-      "Zero unplanned downtime, and detection sensitivity improved by an order of magnitude over the old smoke heads.",
-    stats: [
-      { label: "Racks protected", value: 640, suffix: "+" },
-      { label: "Unplanned downtime", value: 0, suffix: " h" },
-      { label: "Rooms migrated", value: 6, suffix: "" },
-    ],
-  },
-  {
-    slug: "oil-terminal-foam-deluge",
-    title: "Foam & Deluge Package — Fuel Terminal",
-    client: "[CLIENT NAME]",
-    location: "Jamnagar, Gujarat",
-    industry: "Oil & Gas",
-    service: "Foam Systems",
-    year: "2024",
-    area: "12 ha terminal",
-    systems: ["Rim-seal foam", "Deluge for truck bays", "Diesel fire pump"],
-    image: "/images/projects/project-4.jpg",
-    gallery: ["/images/projects/project-4.jpg", "/images/industries/oil-gas.jpg", "/images/projects/project-5.jpg"],
-    challenge:
-      "Twelve floating-roof tanks and loading bays required high-hazard protection with unreliable grid power.",
-    solution:
-      "AR-AFFF rim-seal systems, tank-appropriate foam makers, deluge over loading gantries and a diesel pump package with 8-hour fuel autonomy.",
-    result:
-      "Full-scale foam pour tests met design discharge rates; the terminal's insurer reduced the fire-risk premium after commissioning.",
-    stats: [
-      { label: "Tanks protected", value: 12, suffix: "" },
-      { label: "Foam pour test", value: 100, suffix: "% pass" },
-      { label: "Response time", value: 30, suffix: " s" },
-    ],
-  },
-  {
-    slug: "hospital-alarm-refit",
-    title: "Occupied Refit — 400-Bed Hospital Alarm Network",
-    client: "[CLIENT NAME]",
-    location: "Pune, Maharashtra",
-    industry: "Hospitals",
-    service: "Fire Alarm & Detection",
-    year: "2023",
-    area: "31,000 m²",
-    systems: ["Addressable alarm", "Emergency lighting", "Zone repeaters"],
-    image: "/images/projects/project-5.jpg",
-    gallery: ["/images/projects/project-5.jpg", "/images/industries/hospital.jpg", "/images/projects/project-3.jpg"],
-    challenge:
-      "A 400-bed running hospital had a conventional system with unclear zone mapping and frequent false alarms.",
-    solution:
-      "Phased addressable migration ward-by-ward, with staff training per shift and vibration-free cable routes near ICUs.",
-    result:
-      "False alarms down 92%, evacuation drills now run with clear ward-wise zone identification, and the hospital cleared its annual inspection with observations nil.",
-    stats: [
-      { label: "Devices installed", value: 2100, suffix: "+" },
-      { label: "False alarms down", value: 92, suffix: "%" },
-      { label: "Wards migrated", value: 24, suffix: "" },
-    ],
-  },
-];
-
-/* ════════════════════════════════════════════════════════════
-   TESTIMONIALS
-   ════════════════════════════════════════════════════════════ */
-export const testimonials = [
-  {
-    quote:
-      "ANTUM retrofitted our warehouse without halting a single shipment. The team worked nights, documented everything, and the fire NOC came through without a single observation.",
-    name: "[CLIENT NAME]",
-    role: "Head of Operations",
-    company: "[COMPANY] Logistics",
-    rating: 5,
-  },
-  {
-    quote:
-      "What stood out was the honesty — they talked us out of a system we didn't need and showed the costed data behind it. That kind of straight dealing earns long-term trust.",
-    name: "[CLIENT NAME]",
-    role: "Plant Director",
-    company: "[COMPANY] Chemicals",
-    rating: 5,
-  },
-  {
-    quote:
-      "Commissioning was immaculate: every test signed, every drawing as-built, and our team trained over three shifts. Our insurer's surveyor had zero queries.",
-    name: "[CLIENT NAME]",
-    role: "VP, Facilities",
-    company: "[COMPANY] Pharma",
-    rating: 5,
-  },
-  {
-    quote:
-      "One AMC vendor for alarms, pumps and extinguishers across 9 sites — with digital reports after every visit. Compliance is finally boring, in the best way.",
-    name: "[CLIENT NAME]",
-    role: "Group HSE Manager",
-    company: "[COMPANY] Industries",
-    rating: 4,
-  },
-];
-
-/* ════════════════════════════════════════════════════════════
    CLIENT LOGOS
    ════════════════════════════════════════════════════════════ */
 export const clientLogos: { name: string; logo: string; darkBg?: boolean }[] = [
@@ -1234,15 +1052,6 @@ export const coreValues = [
   { title: "Integrity", text: "We quote what the job needs, never what the invoice wants." },
   { title: "Quality", text: "Approved materials, certified workmanship, documented tests." },
   { title: "Innovation", text: "Newer agents, smarter detection, better outcomes — always." },
-];
-
-export const team = [
-  { name: "[NAME]", role: "Founder & Director", bio: "20+ years in fire engineering; NFPA-certified designer.", initials: "FD" },
-  { name: "[NAME]", role: "Head of Projects", bio: "Leads installation & commissioning across industrial projects.", initials: "HP" },
-  { name: "[NAME]", role: "Design Manager", bio: "Hydraulics, hydraulics, hydraulics — and clean drawings.", initials: "DM" },
-  { name: "[NAME]", role: "Service Manager", bio: "Owns AMC SLAs, statutory tests and the service desk.", initials: "SM" },
-  { name: "[NAME]", role: "HSE Lead", bio: "Audits, NOC documentation and site safety culture.", initials: "HL" },
-  { name: "[NAME]", role: "Training & QA", bio: "Commissioning checklists and customer team drills.", initials: "TQ" },
 ];
 
 /* ════════════════════════════════════════════════════════════

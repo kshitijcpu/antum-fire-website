@@ -69,7 +69,7 @@ export default function IndustriesStrip() {
             href="/projects#industries"
             className="inline-flex items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-brand-red"
           >
-            Explore industries &amp; projects →
+            Explore all industries →
           </Link>
         </Reveal>
       </div>

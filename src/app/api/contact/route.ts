@@ -17,7 +17,40 @@ export const runtime = "nodejs";
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX_REQUESTS = 8;
+const MAX_REQUEST_BYTES = 12 * 1024 * 1024;
 const rateBuckets = new Map<string, number[]>();
+
+function isSameOriginRequest(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
+  if (!host) return true;
+  try {
+    return new URL(origin).host.toLowerCase() === host.split(",")[0].trim().toLowerCase();
+  } catch {
+    return false;
+  }
+}
+
+function hasValidMagicBytes(fileName: string, buf: Buffer): boolean {
+  const ext = path.extname(fileName).toLowerCase();
+  if (ext === ".pdf") {
+    return buf.subarray(0, 5).toString("ascii") === "%PDF-";
+  }
+  if (ext === ".png") {
+    return buf.length >= 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+  }
+  if (ext === ".jpg" || ext === ".jpeg") {
+    return buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  }
+  if (ext === ".xlsx") {
+    return buf.length >= 4 && buf[0] === 0x50 && buf[1] === 0x4b && buf[2] === 0x03 && buf[3] === 0x04;
+  }
+  if (ext === ".dwg") {
+    return buf.subarray(0, 4).toString("ascii") === "AC10";
+  }
+  return false;
+}
 
 type StoredEnquiry = NormalizedEnquiry & {
   id: string;
@@ -129,12 +162,13 @@ async function persistEnquiry(
 
 function getSmtpConfig() {
   const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASS?.trim();
-  if (!user || !pass) return null;
+  const rawPass = process.env.SMTP_PASS?.trim();
+  if (!user || !rawPass) return null;
 
   const isGmail = user.toLowerCase().endsWith("@gmail.com");
+  const pass = isGmail ? rawPass.replace(/\s+/g, "") : rawPass;
   const host = process.env.SMTP_HOST?.trim() || (isGmail ? "smtp.gmail.com" : "");
-  if (!host) return null;
+  if (!host || !pass) return null;
 
   const port = Number(process.env.SMTP_PORT || "465");
   const secureEnv = process.env.SMTP_SECURE?.trim().toLowerCase();
@@ -221,10 +255,29 @@ async function sendEnquiryEmail(
 }
 
 export async function GET() {
-  return Response.json({ ok: true, status: "ready" });
+  return Response.json({
+    ok: true,
+    status: "ready",
+    emailConfigured: Boolean(getSmtpConfig()),
+  });
 }
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) {
+    return Response.json(
+      { ok: false, message: "Forbidden cross-origin request." },
+      { status: 403 },
+    );
+  }
+
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) {
+    return Response.json(
+      { ok: false, message: "Request payload exceeds the 10 MB attachment limit." },
+      { status: 413 },
+    );
+  }
+
   const ip = getClientIp(request);
   if (isRateLimited(ip)) {
     return Response.json(
@@ -274,6 +327,12 @@ export async function POST(request: Request) {
       );
     }
     fileBuffer = Buffer.from(await file.arrayBuffer());
+    if (!hasValidMagicBytes(safeFileName, fileBuffer)) {
+      return Response.json(
+        { ok: false, message: "Uploaded file contents do not match the allowed file format." },
+        { status: 400 },
+      );
+    }
   }
 
   const id = makeEnquiryId();

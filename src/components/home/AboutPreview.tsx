@@ -31,7 +31,7 @@ export default function AboutPreview() {
           {/* Years-of-experience floating badge */}
           <div className="absolute -right-3 -bottom-6 rounded-2xl bg-gradient-to-br from-brand-red to-brand-orange px-6 py-5 text-center shadow-glow sm:-right-6">
             <p className="font-heading text-3xl font-bold text-white">
-              15<span className="text-white/80">+</span>
+              10<span className="text-white/80">+</span>
             </p>
             <p className="text-[0.7rem] font-semibold tracking-wide text-white/90">
               Years of Experience

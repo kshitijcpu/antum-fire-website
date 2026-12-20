@@ -7,44 +7,39 @@ import { industries } from "@/config/data";
 import PageBanner from "@/components/ui/PageBanner";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import ProjectsGrid from "@/components/projects/ProjectsGrid";
 import CtaBanner from "@/components/ui/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "Industries & Projects — Sector Solutions & Case Studies",
+  title: "Industries — Sector Fire Protection Solutions",
   description:
-    "Explore the industries ANTUM Fire Solutions protects and our delivered projects across manufacturing, warehouses, oil & gas, pharma, power plants, data centres, hospitals and more.",
+    "Explore the industries ANTUM Fire Solutions protects across manufacturing, warehouses, oil & gas, pharma, power plants, data centres, hospitals and more.",
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Industries & Projects | ANTUM Fire Solutions",
+    title: "Industries We Protect | ANTUM Fire Solutions",
     description:
-      "Sector-specific fire protection solutions and live case studies from industrial and commercial sites across India.",
+      "Sector-specific fire protection solutions for industrial and commercial sites across India.",
   },
 };
 
 /**
- * MERGED INDUSTRIES & PROJECTS PAGE
- * 1. Filterable project portfolio + case studies
- * 2. Industries served (hazard profile & solutions per sector)
- * 3. Closing CTA banner
+ * INDUSTRIES PAGE
+ * 1. Industries served (hazard profile & solutions per sector)
+ * 2. Closing CTA banner
  */
 export default function ProjectsPage() {
   return (
     <>
       <PageBanner
-        eyebrow="Industries & Projects"
-        title="Industries we protect & proof we deliver"
-        description="Every sector burns differently — explore our delivered case studies and how we engineer protection for ten key industries."
-        breadcrumb="Industries & Projects"
+        eyebrow="Industries"
+        title="Industries we protect"
+        description="Every sector burns differently — explore how we engineer protection for ten key industries."
+        breadcrumb="Industries"
       />
-
-      {/* ── Project portfolio ─────────────────────────────── */}
-      <ProjectsGrid />
 
       {/* ── Industries we serve ───────────────────────────── */}
       <section
         id="industries"
-        className="scroll-mt-24 border-t border-line bg-offwhite py-16 sm:py-20"
+        className="scroll-mt-24 bg-offwhite py-16 sm:py-20"
         aria-labelledby="industries-list-heading"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -148,8 +143,8 @@ export default function ProjectsPage() {
 
       <div className="bg-offwhite pt-4">
         <CtaBanner
-          title="Want references in your industry?"
-          description="Tell us about your facility — we'll share comparable projects and recommend the right fire protection scope."
+          title="Need fire protection for your industry?"
+          description="Tell us about your facility — we'll recommend the right fire protection scope and compliance plan."
         />
       </div>
     </>

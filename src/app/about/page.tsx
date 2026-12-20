@@ -6,18 +6,8 @@ import {
   coreValues,
   mission,
   stats,
-  team,
   vision,
 } from "@/config/data";
-
-/* Inline LinkedIn glyph (lucide v1 dropped brand icons) */
-function LinkedinGlyph({ className = "size-4" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.06h4.52V23H.24V8.06zM8.34 8.06h4.33v2.04h.06c.6-1.14 2.08-2.34 4.28-2.34 4.57 0 5.42 3.01 5.42 6.92V23h-4.52v-6.57c0-1.57-.03-3.58-2.18-3.58-2.18 0-2.51 1.7-2.51 3.47V23H8.34V8.06z" />
-    </svg>
-  );
-}
 import PageBanner from "@/components/ui/PageBanner";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
@@ -28,7 +18,7 @@ import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Meet ANTUM Fire Solutions — certified fire protection engineers delivering end-to-end fire safety for industries since 2010. Our story, values, leadership and licences.",
+    "Meet ANTUM Fire Solutions — certified fire protection engineers delivering end-to-end fire safety for industries with 10+ years of experience. Our story, mission, vision and values.",
   alternates: { canonical: "/about" },
 };
 
@@ -100,7 +90,7 @@ export default function AboutPage() {
       <PageBanner
         eyebrow="About ANTUM"
         title="Built on vigilance. Engineered for precision."
-        description="Fifteen years of protecting people, plants and continuity — one certified, accountable team at a time."
+        description="Ten years of protecting people, plants and continuity — one certified, accountable team at a time."
         breadcrumb="About Us"
       />
 
@@ -125,7 +115,7 @@ export default function AboutPage() {
             {/* Floating experience badge */}
             <div className="absolute -bottom-7 left-6 rounded-2xl bg-gradient-to-br from-brand-red to-brand-orange px-7 py-5 text-center shadow-glow">
               <p className="font-heading text-3xl font-bold text-white">
-                15<span className="text-white/80">+</span>
+                10<span className="text-white/80">+</span>
               </p>
               <p className="text-[0.7rem] font-semibold tracking-wide text-white/90">
                 Years of Experience
@@ -139,7 +129,7 @@ export default function AboutPage() {
               id="story-heading"
               eyebrow="Our story"
               title="From a two-engineer outfit to a pan-India safety partner"
-              description="ANTUM Fire Solutions began in 2010 with a simple frustration: fire systems that passed inspection but wouldn't survive contact with a real emergency."
+              description="ANTUM Fire Solutions, founded and owned by Nimesh Sharma, began over 10 years ago with a simple frustration: fire systems that passed inspection but wouldn't survive contact with a real emergency."
             />
             <div className="mt-5 space-y-4 text-base leading-relaxed text-muted">
               <p>
@@ -158,7 +148,7 @@ export default function AboutPage() {
                 Explore Our Services →
               </Button>
               <Button href="/projects" variant="primary">
-                See Our Projects
+                Industries We Serve
               </Button>
             </div>
           </Reveal>
@@ -188,50 +178,6 @@ export default function AboutPage() {
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted">{v.text}</p>
               </div>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
-
-      {/* ── Leadership / team ──────────────────────────────── */}
-      <section className="py-20 sm:py-24" aria-labelledby="team-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              id="team-heading"
-              eyebrow="Leadership"
-              title="The people who sign off on every system"
-              description="Experienced, certified, and personally accountable for every project."
-            />
-          </Reveal>
-
-          <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
-            {team.map((member) => (
-              <article
-                key={member.role}
-                className="group relative overflow-hidden rounded-2xl border border-line bg-white p-6 text-center shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-soft"
-              >
-                {/* Initials avatar */}
-                <div className="relative mx-auto mb-5 h-28 w-28">
-                  <span
-                    className="absolute inset-0 rounded-full opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100"
-                    style={{ background: "linear-gradient(135deg,#D12122,#EF7C00)" }}
-                    aria-hidden="true"
-                  />
-                  <span className="relative flex h-full w-full items-center justify-center rounded-full bg-navy font-heading text-3xl font-bold text-white transition-transform duration-300 group-hover:scale-105">
-                    {member.initials}
-                  </span>
-                  <span className="absolute right-0 bottom-0 flex size-9 items-center justify-center rounded-full border-2 border-white bg-[#0A66C2] text-white transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
-                    <LinkedinGlyph />
-                    <span className="sr-only">{member.name} on LinkedIn</span>
-                  </span>
-                </div>
-                <h3 className="font-heading text-base font-bold text-navy">{member.name}</h3>
-                <p className="mt-0.5 text-xs font-semibold tracking-wide text-brand-red uppercase">
-                  {member.role}
-                </p>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">{member.bio}</p>
-              </article>
             ))}
           </RevealGroup>
         </div>
