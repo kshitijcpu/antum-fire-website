@@ -52,13 +52,17 @@ const inter = Inter({
 });
 
 /* ── Global SEO defaults (per-page metadata overrides these) ── */
+const defaultTitle = "Antum Fire Solution | Fire Safety Equipment & Services";
+const defaultDescription =
+  "Antum Fire Solution provides reliable fire safety equipment, professional installation and maintenance services. Protecting Lives. Preserving Futures.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.metadataBase),
   title: {
-    default: `${site.name} — Fire Fighting & Fire Protection Systems`,
+    default: defaultTitle,
     template: `%s | ${site.name}`,
   },
-  description: site.description,
+  description: defaultDescription,
   keywords: [
     "fire protection systems",
     "fire fighting systems",
@@ -67,11 +71,25 @@ export const metadata: Metadata = {
     "fire safety maintenance",
     "industrial fire protection",
   ],
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png", sizes: "512x512" }],
+    shortcut: "/favicon.png",
+    apple: [{ url: "/favicon.png", type: "image/png", sizes: "512x512" }],
+  },
   openGraph: {
     type: "website",
-    siteName: site.name,
-    title: `${site.name} — Fire Fighting & Fire Protection Systems`,
-    description: site.description,
+    url: "https://www.antumfire.com/",
+    siteName: "Antum Fire Solution",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [
+      {
+        url: "https://www.antumfire.com/favicon.png",
+        width: 512,
+        height: 512,
+        alt: "Antum Fire Solution",
+      },
+    ],
   },
   robots: { index: true, follow: true },
 };

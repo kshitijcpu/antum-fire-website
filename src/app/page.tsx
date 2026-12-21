@@ -12,14 +12,26 @@ import FaqSection from "@/components/home/FaqSection";
 import CtaBanner from "@/components/ui/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "ANTUM Fire Solutions — Fire Fighting & Fire Protection Systems",
+  title: {
+    absolute: "Antum Fire Solution | Fire Safety Equipment & Services",
+  },
   description:
-    "Design, installation, testing and maintenance of fire sprinkler, hydrant, alarm, gas suppression and extinguisher systems for industries across India. Request a quote.",
-  alternates: { canonical: "/" },
+    "Antum Fire Solution provides reliable fire safety equipment, professional installation and maintenance services. Protecting Lives. Preserving Futures.",
+  alternates: { canonical: "https://www.antumfire.com/" },
   openGraph: {
-    title: "ANTUM Fire Solutions — Protecting Lives. Preserving Futures.",
+    type: "website",
+    url: "https://www.antumfire.com/",
+    title: "Antum Fire Solution | Fire Safety Equipment & Services",
     description:
-      "End-to-end fire protection: survey, design, installation, commissioning and scheduled maintenance for factories, warehouses, power plants, oil & gas and more.",
+      "Antum Fire Solution provides reliable fire safety equipment, professional installation and maintenance services. Protecting Lives. Preserving Futures.",
+    images: [
+      {
+        url: "https://www.antumfire.com/favicon.png",
+        width: 512,
+        height: 512,
+        alt: "Antum Fire Solution",
+      },
+    ],
   },
 };
 

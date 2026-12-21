@@ -9,16 +9,16 @@
 
 function normalizeSiteUrl(value?: string): string {
   const trimmed = value?.trim();
-  if (!trimmed) return "https://www.example.com";
+  if (!trimmed) return "https://www.antumfire.com";
   try {
     const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
     const parsed = new URL(withProtocol);
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-      return "https://www.example.com";
+      return "https://www.antumfire.com";
     }
     return parsed.origin;
   } catch {
-    return "https://www.example.com";
+    return "https://www.antumfire.com";
   }
 }
 
