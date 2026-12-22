@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useCallback, type ReactNode } from "react";
+import { useEffect, useCallback, useSyncExternalStore, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
+
+const emptySubscribe = () => () => {};
 
 /**
  * Generic lightbox / dialog shell (galleries, PDF previews…).
@@ -26,18 +29,34 @@ export default function Lightbox({
     [onClose],
   );
 
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+
   useEffect(() => {
     if (!open) return;
-    const previous = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    const lenis = (window as unknown as { lenis?: { stop: () => void; start: () => void } }).lenis;
+    lenis?.stop();
+
     window.addEventListener("keydown", handleKey);
     return () => {
-      document.body.style.overflow = previous;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      lenis?.start();
       window.removeEventListener("keydown", handleKey);
     };
   }, [open, handleKey]);
 
-  return (
+  if (!isClient) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <div
@@ -47,7 +66,7 @@ export default function Lightbox({
           aria-label={label}
         >
           <motion.div
-            className="absolute inset-0 bg-navy/80 backdrop-blur-sm"
+            className="absolute inset-0 touch-none bg-navy/80 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -55,7 +74,8 @@ export default function Lightbox({
             aria-hidden="true"
           />
           <motion.div
-            className="relative z-10 max-h-full w-full max-w-4xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
+            data-lenis-prevent
+            className="relative z-10 max-h-full w-full max-w-4xl overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-2xl"
             initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
@@ -73,6 +93,7 @@ export default function Lightbox({
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
